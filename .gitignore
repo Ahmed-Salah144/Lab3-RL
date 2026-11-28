@@ -1,0 +1,8 @@
+.venv/
+checkpoints/
+videos/
+wandb/
+logs/
+__pycache__/
+*.py[cod]
+.env
