@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\CartPole-v1_dqn_g0.99_epsd0.992_lr0.0003_buf10000_bs128_wu128_tusoft-tau0.005_net64x64_ep700_s42_20261129-224157.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 445.38,
+    "std": 84.58389681257302,
+    "min": 264,
+    "max": 500
+  },
+  "reward": {
+    "mean": 445.38,
+    "std": 84.58389681257302
+  }
+}

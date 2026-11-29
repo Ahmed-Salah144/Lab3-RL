@@ -1,22 +1,24 @@
 # RL Assignment Report Notes
 
 ## Outcome Summary
-- CartPole: DQN training peak moving average `384.82`; 100-test mean duration `238.41 +/- 11.05` steps.
+- CartPole best: soft-update DQN 100-test mean `445.38 +/- 84.58` steps, a large improvement over the earlier `238.41 +/- 11.05`
 - Acrobot: matched tests gave DQN `-79.88` reward / `80.88` steps and DDQN `-82.56` / `83.56`.
 - MountainCar: available DDQN log stayed at `-200`; no completed 100-test evaluation.
 
 ## CartPole-v1
 ### 1. DQN vs DDQN: training time/performance
 - DQN example: `.75/.99/.0001`, buffer `20000`, batch `64`, hard frequency `1`, `64,64`: peak `384.82` at episode 770; `400.4 s`.
+- Matched soft settings: gamma `.99`, decay `.992`, lr `.0003`, buffer `10000`, batch `128`, tau `.005`, `64,64`, 700 episodes. DQN test mean `445.38` (std `84.58`); DDQN mean `85.48` (std `31.27`).
+- Soft tau coincided with a significant DQN improvement along with allowing for high gamma without Q loss explosion
 ### 2. Stability: test-duration figures
-- DQN: mean `238.41`, std `11.05`, range `194-268`; below the 500-step ideal. See `results/evaluation_durations.png`.
+- New DQN range `264-500`; DDQN range `19-111`. DQN is stronger but variable; DDQN is consistently weak due to catastrophic forgetting.
 ### 3. Hyperparameter effects
 - Lower gamma shortens planning; `.6` peaked at `162.38`, while `.75` runs did better.
 - `.99` epsilon decay became greedy quickly but sometimes degraded; `.999` explored longer and one run peaked at `348.84`.
 - Smaller learning rates (`.0001-.0005`) looked more stable; buffers `20000-30000` outperformed tiny `10-64` buffers in saved runs.
-- Larger batches reduce noise; target frequencies `100-400`, `64,64` networks, and warmup are sensible stability choices.
+- Larger batches reduce noise; target frequencies `100-400`, `64,64` networks, and warmup are sensible. The tau `.005` DQN run is the best measured CartPole result.
 ### 4. Suitability
-- Very suitable: four continuous values, two discrete actions; instability matters more than model capacity.
+- Very suitable: four continuous values, two discrete actions; soft-update DQN was effective, while DDQN needs more tuning here.
 
 ## Acrobot-v1
 ### 1. DQN vs DDQN: training time/performance
