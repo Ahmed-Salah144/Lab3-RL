@@ -3,7 +3,7 @@
 ## Outcome Summary
 - CartPole best: soft-update DQN 100-test mean `445.38 +/- 84.58` steps, a large improvement over the earlier `238.41 +/- 11.05`
 - Acrobot: matched tests gave DQN `-79.88` reward / `80.88` steps and DDQN `-82.56` / `83.56`.
-- MountainCar: 22-run sweep (DQN + DDQN, 5 hyperparameters × 3 values, 800 episodes, 100 tests each). Best DQN (baseline: gamma `.99`, decay `.99`, lr `.001`, buffer `50000`, batch `64`, hard frequency `200`, `64,64`) test mean `100.7 +/- 10.9` steps (reward about `-101.7`, 100% solved), matching the published SB3 agent's `-103.4`. Best DDQN (decay `.95`) `114.3 +/- 7.8`. 11/22 settings never solved it, and 2,000-episode reruns of the failed ones also failed.
+- MountainCar: best DQN test mean `100.7 +/- 10.9` steps (100% solved); best DDQN `114.3 +/- 7.8`. 11 of 22 sweep settings never solved it.
 
 ## CartPole-v1
 ### 1. DQN vs DDQN: training time/performance
