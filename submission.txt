@@ -1,0 +1,5 @@
+Ahmed Salah Salem   1230008
+Osama Said ElNaggar 1230018
+https://github.com/Ahmed-Salah144/Lab3-RL
+https://forge.coreweave.com/wandb/osama-tawfik04-cairo-university/rl-lab3/
+https://forge.coreweave.com/wandb/ahmed10salah111-cairo-university/rl-lab3/
