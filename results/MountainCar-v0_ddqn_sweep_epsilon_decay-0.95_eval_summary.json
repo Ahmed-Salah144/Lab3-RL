@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_epsilon_decay-0.95.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 114.34,
+    "std": 7.83481971713453,
+    "min": 85,
+    "max": 124
+  },
+  "reward": {
+    "mean": -114.34,
+    "std": 7.83481971713453
+  }
+}

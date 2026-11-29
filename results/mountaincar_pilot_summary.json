@@ -1,0 +1,110 @@
+[
+  {
+    "label": "pilot1",
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 600
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_pilot_pilot1",
+    "group": "mountaincar-pilot",
+    "wandb": false,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_pilot_pilot1.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_pilot_pilot1.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 174.06,
+        "std": 11.233717105214996,
+        "min": 167,
+        "max": 200
+      },
+      "reward": {
+        "mean": -174.06,
+        "std": 11.233717105214996
+      }
+    }
+  },
+  {
+    "label": "pilot1",
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 600
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_pilot_pilot1",
+    "group": "mountaincar-pilot",
+    "wandb": false,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_pilot_pilot1.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_pilot_pilot1.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 159.06,
+        "std": 43.784887803898734,
+        "min": 89,
+        "max": 200
+      },
+      "reward": {
+        "mean": -159.06,
+        "std": 43.784887803898734
+      }
+    }
+  },
+  {
+    "label": "pilot0",
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 500,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 600
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_pilot_pilot0",
+    "group": "mountaincar-pilot",
+    "wandb": false,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_pilot_pilot0.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_pilot_pilot0.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  }
+]

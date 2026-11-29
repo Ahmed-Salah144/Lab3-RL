@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_learning_rate-0.0001.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 185.93,
+    "std": 19.190755587000737,
+    "min": 157,
+    "max": 200
+  },
+  "reward": {
+    "mean": -185.93,
+    "std": 19.190755587000737
+  }
+}

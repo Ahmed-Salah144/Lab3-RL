@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_buffer_size-200000.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 188.68,
+    "std": 32.91622092525204,
+    "min": 88,
+    "max": 200
+  },
+  "reward": {
+    "mean": -188.68,
+    "std": 32.91622092525204
+  }
+}
