@@ -1,8 +1,7 @@
 import argparse
 from dataclasses import replace
-from datetime import datetime
-
 from config.defaults import default_config
+from config.naming import experiment_name
 from scripts.record_video import record
 from training.evaluate import evaluate_checkpoint
 from training.train import train_agent
@@ -14,9 +13,15 @@ def add_common_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--episodes", type=int)
     parser.add_argument("--gamma", type=float)
     parser.add_argument("--epsilon-decay", type=float)
+    parser.add_argument("--epsilon-mode", choices=("decay", "constant"))
+    parser.add_argument("--constant-epsilon", type=float)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--buffer-size", type=int)
     parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--target-update-type", choices=("hard", "soft"))
+    parser.add_argument("--target-update-frequency", type=int)
+    parser.add_argument("--target-update-tau", type=float)
+    parser.add_argument("--hidden-sizes", help="Comma-separated hidden layer sizes, e.g. 128,128")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--checkpoint")
     parser.add_argument("--no-wandb", action="store_true")
@@ -29,12 +34,27 @@ def config_from_args(args: argparse.Namespace):
         "env": args.env,
         "gamma": args.gamma,
         "epsilon_decay": args.epsilon_decay,
+        "epsilon_mode": args.epsilon_mode,
+        "constant_epsilon": args.constant_epsilon,
         "learning_rate": args.learning_rate,
         "buffer_size": args.buffer_size,
         "batch_size": args.batch_size,
+        "target_update_type": args.target_update_type,
+        "target_update_interval": args.target_update_frequency,
+        "target_update_tau": args.target_update_tau,
         "seed": args.seed,
     }
     updates = {key: value for key, value in updates.items() if value is not None}
+    if args.constant_epsilon is not None and args.epsilon_mode is None:
+        updates["epsilon_mode"] = "constant"
+    if args.hidden_sizes is not None:
+        try:
+            hidden_sizes = tuple(int(width.strip()) for width in args.hidden_sizes.split(",") if width.strip())
+        except ValueError as exc:
+            raise SystemExit("--hidden-sizes must be comma-separated positive integers") from exc
+        if not hidden_sizes or any(width <= 0 for width in hidden_sizes):
+            raise SystemExit("--hidden-sizes must contain positive integers")
+        updates["hidden_sizes"] = hidden_sizes
     if args.command == "train" and args.episodes is not None:
         updates["episodes"] = args.episodes
     return replace(config, **updates)
@@ -50,7 +70,7 @@ def main() -> None:
     config = config_from_args(args)
 
     if args.command == "train":
-        run_name = datetime.now().strftime("%Y%m%d-%H%M%S")
+        run_name = experiment_name(config)
         train_agent(config, run_name, use_wandb=not args.no_wandb)
     elif args.command == "evaluate":
         if not args.checkpoint:

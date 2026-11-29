@@ -22,8 +22,8 @@ def train_agent(
     state_dim, action_dim = get_space_dimensions(env)
     agent_class = DDQNAgent if config.algorithm.lower() == "ddqn" else DQNAgent
     agent = agent_class(state_dim, action_dim, config)
-    checkpoint_path = Path("checkpoints") / f"{config.env}_{config.algorithm}_{run_name}.pt"
-    csv_path = Path("results") / f"{config.env}_{config.algorithm}_{run_name}_train.csv"
+    checkpoint_path = Path("checkpoints") / f"{run_name}.pt"
+    csv_path = Path("results") / f"{run_name}_train.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     run = start_wandb(config, run_name, wandb_group) if use_wandb else None
     recent_rewards: deque[float] = deque(maxlen=config.moving_average_window)
@@ -37,7 +37,9 @@ def train_agent(
                 fieldnames=("episode", "reward", "episode_length", "epsilon", "loss", "moving_average_reward", "total_steps", "training_wall_time"),
             )
             writer.writeheader()
-            epsilon = config.epsilon_start
+            if config.epsilon_mode not in {"decay", "constant"}:
+                raise ValueError("epsilon_mode must be 'decay' or 'constant'")
+            epsilon = config.constant_epsilon if config.epsilon_mode == "constant" else config.epsilon_start
             for episode in range(config.episodes):
                 state, _ = env.reset(seed=config.seed + episode)
                 episode_reward = 0.0
@@ -78,7 +80,8 @@ def train_agent(
                     f"Episode {episode + 1}/{config.episodes}: reward={episode_reward:.1f}, "
                     f"length={episode_length}, epsilon={epsilon:.4f}, loss={mean_loss:.4f}"
                 )
-                epsilon = max(config.epsilon_min, epsilon * config.epsilon_decay)
+                if config.epsilon_mode == "decay":
+                    epsilon = max(config.epsilon_min, epsilon * config.epsilon_decay)
 
         agent.save_checkpoint(checkpoint_path, asdict(config))
         print(f"Checkpoint saved to {checkpoint_path}")

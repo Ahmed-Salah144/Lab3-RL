@@ -1,0 +1,2 @@
+episode,reward,episode_length,epsilon,loss,moving_average_reward,total_steps,training_wall_time
+1,31.0,31,0.9,0.0,31.0,31,0.0018620999762788415

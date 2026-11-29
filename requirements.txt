@@ -1,6 +1,7 @@
 torch
 gymnasium[classic-control]
 wandb
+weave
 numpy
 matplotlib
 moviepy

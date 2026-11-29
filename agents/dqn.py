@@ -24,6 +24,12 @@ class DQNAgent:
         self.replay_buffer = ReplayBuffer(config.buffer_size, self.device)
         self.rng = np.random.default_rng(config.seed)
         self.train_steps = 0
+        if config.target_update_type not in {"hard", "soft"}:
+            raise ValueError("target_update_type must be 'hard' or 'soft'")
+        if config.target_update_interval <= 0:
+            raise ValueError("target_update_interval must be positive")
+        if not 0.0 < config.target_update_tau <= 1.0:
+            raise ValueError("target_update_tau must be in (0, 1]")
 
     def select_action(self, state: np.ndarray, epsilon: float = 0.0) -> int:
         if self.rng.random() < epsilon:
@@ -34,6 +40,14 @@ class DQNAgent:
 
     def sync_target(self) -> None:
         self.target_network.load_state_dict(self.online_network.state_dict())
+
+    def soft_update_target(self) -> None:
+        tau = self.config.target_update_tau
+        with torch.no_grad():
+            for target_parameter, online_parameter in zip(
+                self.target_network.parameters(), self.online_network.parameters()
+            ):
+                target_parameter.mul_(1.0 - tau).add_(online_parameter, alpha=tau)
 
     def compute_targets(self, batch: ReplayBatch) -> torch.Tensor:
         with torch.no_grad():
@@ -53,7 +67,9 @@ class DQNAgent:
         nn.utils.clip_grad_norm_(self.online_network.parameters(), self.config.gradient_clip_norm)
         self.optimizer.step()
         self.train_steps += 1
-        if self.train_steps % self.config.target_update_interval == 0:
+        if self.config.target_update_type == "soft":
+            self.soft_update_target()
+        elif self.train_steps % self.config.target_update_interval == 0:
             self.sync_target()
         return float(loss.detach().item())
 
