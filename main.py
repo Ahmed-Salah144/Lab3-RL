@@ -79,7 +79,7 @@ def main() -> None:
     else:
         if not args.checkpoint:
             parser.error("record requires --checkpoint")
-        record(args.checkpoint, episodes=args.episodes or 1, seed=args.seed)
+        record(args.checkpoint, episodes=args.episodes or 1, seed=args.seed, use_wandb=not args.no_wandb)
 
 
 if __name__ == "__main__":
