@@ -13,6 +13,7 @@ def main() -> None:
     parser.add_argument("--experiment-name", default="one-factor")
     parser.add_argument("--episodes", type=int)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--warmup-steps", type=int)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--target-update-type", choices=("hard", "soft"))
     parser.add_argument("--target-update-frequency", type=int)
@@ -25,6 +26,7 @@ def main() -> None:
         env=args.env,
         algorithm=args.algorithm,
         batch_size=args.batch_size,
+        warmup_steps=args.warmup_steps,
         target_update_type="hard",
         target_update_interval=200,
         hidden_sizes=(64, 64),

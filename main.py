@@ -18,6 +18,7 @@ def add_common_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--buffer-size", type=int)
     parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--warmup-steps", type=int)
     parser.add_argument("--target-update-type", choices=("hard", "soft"))
     parser.add_argument("--target-update-frequency", type=int)
     parser.add_argument("--target-update-tau", type=float)
@@ -39,6 +40,7 @@ def config_from_args(args: argparse.Namespace):
         "learning_rate": args.learning_rate,
         "buffer_size": args.buffer_size,
         "batch_size": args.batch_size,
+        "warmup_steps": args.warmup_steps,
         "target_update_type": args.target_update_type,
         "target_update_interval": args.target_update_frequency,
         "target_update_tau": args.target_update_tau,

@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\Acrobot-v1_dqn_g0.99_epsd0.99_lr0.001_buf10000_bs64_tuhard-f100_net128x128_ep1000_s42_20261129-205012.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 80.88,
+    "std": 17.490728972801563,
+    "min": 63,
+    "max": 159
+  },
+  "reward": {
+    "mean": -79.88,
+    "std": 17.490728972801563
+  }
+}

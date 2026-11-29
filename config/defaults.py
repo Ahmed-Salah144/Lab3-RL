@@ -16,6 +16,7 @@ class RLConfig:
     constant_epsilon: float = 0.99
     buffer_size: int = 10000
     batch_size: int = 64
+    warmup_steps: int | None = None
     target_update_type: str = "hard"
     target_update_interval: int = 100
     target_update_tau: float = 0.005

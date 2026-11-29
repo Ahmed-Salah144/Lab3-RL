@@ -26,7 +26,8 @@ def experiment_name(config: RLConfig, timestamp: str | None = None) -> str:
     name = (
         f"{config.env}_{config.algorithm}_g{_number(config.gamma)}_{epsilon}"
         f"_lr{_number(config.learning_rate)}_buf{config.buffer_size}"
-        f"_bs{config.batch_size}_{target}_net{network}"
+        f"_bs{config.batch_size}_wu{config.batch_size if config.warmup_steps is None else config.warmup_steps}"
+        f"_{target}_net{network}"
         f"_ep{config.episodes}_s{config.seed}_{suffix}"
     )
     return _safe(name)

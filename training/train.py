@@ -49,10 +49,10 @@ def train_agent(
                     action = agent.select_action(state, epsilon)
                     next_state, reward, terminated, truncated, _ = env.step(action)
                     agent.replay_buffer.store(state, action, reward, next_state, terminated)
-                    loss = agent.train_step()
+                    total_steps += 1
+                    loss = agent.train_step(environment_steps=total_steps)
                     if loss is not None:
                         losses.append(loss)
-                    total_steps += 1
                     episode_length += 1
                     episode_reward += float(reward)
                     state = next_state

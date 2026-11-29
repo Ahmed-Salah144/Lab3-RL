@@ -33,6 +33,8 @@ Evaluation defaults to 100 seeded episodes. Training checkpoints and per-episode
 
 Target updates support `hard` synchronization every `--target-update-frequency` training steps, or `soft` Polyak updates every training step using `--target-update-tau`. Hidden layers are set with comma-separated widths such as `--hidden-sizes 64,64` or `--hidden-sizes 128,128,64`.
 
+Training has a configurable replay warmup. `--warmup-steps N` delays gradient updates until `N` environment transitions have been collected. If omitted, warmup defaults to the batch size, so the first update occurs after one full batch is available. For example, `--batch-size 64` with no warmup option uses 64 warmup steps.
+
 ## Sweep Matrix
 
 The one-factor-at-a-time runner uses the following values. All non-tested parameters remain at their baseline values for that environment/algorithm. The runner uses batch size 32 by default for faster comparisons; override it with `--batch-size` if needed.

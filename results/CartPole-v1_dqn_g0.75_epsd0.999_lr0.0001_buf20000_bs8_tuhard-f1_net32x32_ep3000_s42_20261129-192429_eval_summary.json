@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\CartPole-v1_dqn_g0.75_epsd0.999_lr0.0001_buf20000_bs8_tuhard-f1_net32x32_ep3000_s42_20261129-192429.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 72.47,
+    "std": 47.50377984960775,
+    "min": 13,
+    "max": 124
+  },
+  "reward": {
+    "mean": 72.47,
+    "std": 47.50377984960775
+  }
+}

@@ -30,6 +30,12 @@ class DQNAgent:
             raise ValueError("target_update_interval must be positive")
         if not 0.0 < config.target_update_tau <= 1.0:
             raise ValueError("target_update_tau must be in (0, 1]")
+        if config.warmup_steps is not None and config.warmup_steps < 0:
+            raise ValueError("warmup_steps must be non-negative or None")
+
+    @property
+    def effective_warmup_steps(self) -> int:
+        return self.config.batch_size if self.config.warmup_steps is None else self.config.warmup_steps
 
     def select_action(self, state: np.ndarray, epsilon: float = 0.0) -> int:
         if self.rng.random() < epsilon:
@@ -55,7 +61,9 @@ class DQNAgent:
             # Time-limit truncation ends the episode but still bootstraps; only true termination masks the target.
             return batch.rewards + self.config.gamma * (1.0 - batch.terminated) * next_values
 
-    def train_step(self) -> float | None:
+    def train_step(self, environment_steps: int | None = None) -> float | None:
+        if environment_steps is not None and environment_steps < self.effective_warmup_steps:
+            return None
         if len(self.replay_buffer) < self.config.batch_size:
             return None
         batch = self.replay_buffer.sample(self.config.batch_size)
