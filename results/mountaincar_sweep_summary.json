@@ -1,0 +1,838 @@
+[
+  {
+    "label": "buffer_size=5000",
+    "parameter": "buffer_size",
+    "value": 5000,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 5000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_buffer_size-5000",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_buffer_size-5000.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_buffer_size-5000.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 100.6,
+        "std": 12.813274366843162,
+        "min": 85,
+        "max": 163
+      },
+      "reward": {
+        "mean": -100.6,
+        "std": 12.813274366843162
+      }
+    }
+  },
+  {
+    "label": "learning_rate=0.005",
+    "parameter": "learning_rate",
+    "value": 0.005,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.005,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_learning_rate-0.005",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_learning_rate-0.005.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_learning_rate-0.005.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 125.48,
+        "std": 36.97282245109237,
+        "min": 85,
+        "max": 200
+      },
+      "reward": {
+        "mean": -125.48,
+        "std": 36.97282245109237
+      }
+    }
+  },
+  {
+    "label": "baseline",
+    "parameter": "baseline",
+    "value": null,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_baseline",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_baseline.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_baseline.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 100.7,
+        "std": 10.865081684000355,
+        "min": 84,
+        "max": 110
+      },
+      "reward": {
+        "mean": -100.7,
+        "std": 10.865081684000355
+      }
+    }
+  },
+  {
+    "label": "epsilon_decay=0.95",
+    "parameter": "epsilon_decay",
+    "value": 0.95,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.95,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_epsilon_decay-0.95",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_epsilon_decay-0.95.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_epsilon_decay-0.95.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 127.07,
+        "std": 34.216152618317565,
+        "min": 85,
+        "max": 198
+      },
+      "reward": {
+        "mean": -127.07,
+        "std": 34.216152618317565
+      }
+    }
+  },
+  {
+    "label": "batch_size=32",
+    "parameter": "batch_size",
+    "value": 32,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 32,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_batch_size-32",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_batch_size-32.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_batch_size-32.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "gamma=0.999",
+    "parameter": "gamma",
+    "value": 0.999,
+    "params": {
+      "gamma": 0.999,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_gamma-0.999",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_gamma-0.999.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_gamma-0.999.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 115.53,
+        "std": 1.7114613638642266,
+        "min": 112,
+        "max": 121
+      },
+      "reward": {
+        "mean": -115.53,
+        "std": 1.7114613638642266
+      }
+    }
+  },
+  {
+    "label": "epsilon_decay=0.995",
+    "parameter": "epsilon_decay",
+    "value": 0.995,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.995,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_epsilon_decay-0.995",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_epsilon_decay-0.995.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_epsilon_decay-0.995.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "gamma=0.95",
+    "parameter": "gamma",
+    "value": 0.95,
+    "params": {
+      "gamma": 0.95,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_gamma-0.95",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_gamma-0.95.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_gamma-0.95.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "learning_rate=0.0001",
+    "parameter": "learning_rate",
+    "value": 0.0001,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.0001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_learning_rate-0.0001",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_learning_rate-0.0001.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_learning_rate-0.0001.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "batch_size=128",
+    "parameter": "batch_size",
+    "value": 128,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 128,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_batch_size-128",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_batch_size-128.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_batch_size-128.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "buffer_size=200000",
+    "parameter": "buffer_size",
+    "value": 200000,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 200000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_sweep_buffer_size-200000",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_buffer_size-200000.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_buffer_size-200000.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 148.35,
+        "std": 39.95807177529967,
+        "min": 109,
+        "max": 200
+      },
+      "reward": {
+        "mean": -148.35,
+        "std": 39.95807177529967
+      }
+    }
+  },
+  {
+    "label": "baseline",
+    "parameter": "baseline",
+    "value": null,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_baseline",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_baseline.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_baseline.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 127.3,
+        "std": 28.941838227728383,
+        "min": 85,
+        "max": 177
+      },
+      "reward": {
+        "mean": -127.3,
+        "std": 28.941838227728383
+      }
+    }
+  },
+  {
+    "label": "buffer_size=5000",
+    "parameter": "buffer_size",
+    "value": 5000,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 5000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_buffer_size-5000",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_buffer_size-5000.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_buffer_size-5000.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "epsilon_decay=0.95",
+    "parameter": "epsilon_decay",
+    "value": 0.95,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.95,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_epsilon_decay-0.95",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_epsilon_decay-0.95.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_epsilon_decay-0.95.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 114.34,
+        "std": 7.83481971713453,
+        "min": 85,
+        "max": 124
+      },
+      "reward": {
+        "mean": -114.34,
+        "std": 7.83481971713453
+      }
+    }
+  },
+  {
+    "label": "gamma=0.95",
+    "parameter": "gamma",
+    "value": 0.95,
+    "params": {
+      "gamma": 0.95,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_gamma-0.95",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_gamma-0.95.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_gamma-0.95.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "gamma=0.999",
+    "parameter": "gamma",
+    "value": 0.999,
+    "params": {
+      "gamma": 0.999,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_gamma-0.999",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_gamma-0.999.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_gamma-0.999.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "learning_rate=0.0001",
+    "parameter": "learning_rate",
+    "value": 0.0001,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.0001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_learning_rate-0.0001",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_learning_rate-0.0001.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_learning_rate-0.0001.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 185.93,
+        "std": 19.190755587000737,
+        "min": 157,
+        "max": 200
+      },
+      "reward": {
+        "mean": -185.93,
+        "std": 19.190755587000737
+      }
+    }
+  },
+  {
+    "label": "epsilon_decay=0.995",
+    "parameter": "epsilon_decay",
+    "value": 0.995,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.995,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_epsilon_decay-0.995",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_epsilon_decay-0.995.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_epsilon_decay-0.995.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "learning_rate=0.005",
+    "parameter": "learning_rate",
+    "value": 0.005,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.005,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_learning_rate-0.005",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_learning_rate-0.005.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_learning_rate-0.005.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "batch_size=32",
+    "parameter": "batch_size",
+    "value": 32,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 32,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_batch_size-32",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_batch_size-32.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_batch_size-32.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "buffer_size=200000",
+    "parameter": "buffer_size",
+    "value": 200000,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 200000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_buffer_size-200000",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_buffer_size-200000.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_buffer_size-200000.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 188.68,
+        "std": 32.91622092525204,
+        "min": 88,
+        "max": 200
+      },
+      "reward": {
+        "mean": -188.68,
+        "std": 32.91622092525204
+      }
+    }
+  },
+  {
+    "label": "batch_size=128",
+    "parameter": "batch_size",
+    "value": 128,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 128,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_sweep_batch_size-128",
+    "group": "mountaincar-sweep",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_batch_size-128.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_sweep_batch_size-128.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 164.37,
+        "std": 32.25574522468827,
+        "min": 113,
+        "max": 200
+      },
+      "reward": {
+        "mean": -164.37,
+        "std": 32.25574522468827
+      }
+    }
+  }
+]

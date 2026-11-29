@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_baseline.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 100.7,
+    "std": 10.865081684000355,
+    "min": 84,
+    "max": 110
+  },
+  "reward": {
+    "mean": -100.7,
+    "std": 10.865081684000355
+  }
+}

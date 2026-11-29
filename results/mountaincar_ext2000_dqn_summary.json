@@ -1,0 +1,192 @@
+[
+  {
+    "label": "batch_size=32",
+    "parameter": "batch_size",
+    "value": 32,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 32,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 2000
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_ext2000_batch_size-32",
+    "group": "mountaincar-ext2000",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_batch_size-32.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_batch_size-32.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "epsilon_decay=0.995",
+    "parameter": "epsilon_decay",
+    "value": 0.995,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.995,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 2000
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_ext2000_epsilon_decay-0.995",
+    "group": "mountaincar-ext2000",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_epsilon_decay-0.995.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_epsilon_decay-0.995.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "gamma=0.95",
+    "parameter": "gamma",
+    "value": 0.95,
+    "params": {
+      "gamma": 0.95,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 2000
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_ext2000_gamma-0.95",
+    "group": "mountaincar-ext2000",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_gamma-0.95.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_gamma-0.95.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "learning_rate=0.0001",
+    "parameter": "learning_rate",
+    "value": 0.0001,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.0001,
+      "buffer_size": 50000,
+      "batch_size": 64,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 2000
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_ext2000_learning_rate-0.0001",
+    "group": "mountaincar-ext2000",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_learning_rate-0.0001.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_learning_rate-0.0001.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "batch_size=128",
+    "parameter": "batch_size",
+    "value": 128,
+    "params": {
+      "gamma": 0.99,
+      "epsilon_decay": 0.99,
+      "learning_rate": 0.001,
+      "buffer_size": 50000,
+      "batch_size": 128,
+      "target_update_type": "hard",
+      "target_update_interval": 200,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "episodes": 2000
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_ext2000_batch_size-128",
+    "group": "mountaincar-ext2000",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_batch_size-128.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_batch_size-128.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  }
+]

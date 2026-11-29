@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_ddqn_pilot_pilot1.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 174.06,
+    "std": 11.233717105214996,
+    "min": 167,
+    "max": 200
+  },
+  "reward": {
+    "mean": -174.06,
+    "std": 11.233717105214996
+  }
+}

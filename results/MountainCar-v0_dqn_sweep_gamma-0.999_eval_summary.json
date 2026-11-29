@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_dqn_sweep_gamma-0.999.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 115.53,
+    "std": 1.7114613638642266,
+    "min": 112,
+    "max": 121
+  },
+  "reward": {
+    "mean": -115.53,
+    "std": 1.7114613638642266
+  }
+}

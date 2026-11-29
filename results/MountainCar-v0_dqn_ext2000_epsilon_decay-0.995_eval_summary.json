@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_dqn_ext2000_epsilon_decay-0.995.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 200.0,
+    "std": 0.0,
+    "min": 200,
+    "max": 200
+  },
+  "reward": {
+    "mean": -200.0,
+    "std": 0.0
+  }
+}

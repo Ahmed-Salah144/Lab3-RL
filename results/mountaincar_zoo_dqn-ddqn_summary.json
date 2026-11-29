@@ -1,0 +1,80 @@
+[
+  {
+    "label": "zoo",
+    "parameter": "zoo",
+    "value": null,
+    "params": {
+      "gamma": 0.98,
+      "epsilon_decay": 0.978,
+      "epsilon_min": 0.07,
+      "learning_rate": 0.004,
+      "buffer_size": 10000,
+      "batch_size": 128,
+      "target_update_type": "hard",
+      "target_update_interval": 600,
+      "hidden_sizes": [
+        256,
+        256
+      ],
+      "episodes": 800
+    },
+    "algorithm": "dqn",
+    "name": "MountainCar-v0_dqn_zoo_zoo",
+    "group": "mountaincar-zoo",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_dqn_zoo_zoo.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_dqn_zoo_zoo.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "label": "zoo",
+    "parameter": "zoo",
+    "value": null,
+    "params": {
+      "gamma": 0.98,
+      "epsilon_decay": 0.978,
+      "epsilon_min": 0.07,
+      "learning_rate": 0.004,
+      "buffer_size": 10000,
+      "batch_size": 128,
+      "target_update_type": "hard",
+      "target_update_interval": 600,
+      "hidden_sizes": [
+        256,
+        256
+      ],
+      "episodes": 800
+    },
+    "algorithm": "ddqn",
+    "name": "MountainCar-v0_ddqn_zoo_zoo",
+    "group": "mountaincar-zoo",
+    "wandb": true,
+    "checkpoint": "checkpoints\\MountainCar-v0_ddqn_zoo_zoo.pt",
+    "summary": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ddqn_zoo_zoo.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  }
+]
