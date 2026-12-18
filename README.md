@@ -76,6 +76,8 @@ python -m scripts.a4_report
 
 `evaluate` and `record` work on checkpoints from any of the five algorithms.
 
+Results and answers to the assignment questions are in `REPORT_A4.md`; videos of the best agents are in `Best_Videos/a4/`.
+
 ## Output Naming
 
 New training outputs include their configuration, for example:
