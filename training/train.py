@@ -4,8 +4,7 @@ from collections import deque
 from dataclasses import asdict
 from pathlib import Path
 
-from agents.ddqn import DDQNAgent
-from agents.dqn import DQNAgent
+from agents.factory import POLICY_GRADIENT_ALGORITHMS, make_agent
 from config.defaults import RLConfig
 from training.env_utils import create_env, get_space_dimensions, seed_everything
 from training.tracking import finish_wandb, log_metrics, start_wandb
@@ -16,16 +15,22 @@ def train_agent(
     run_name: str,
     use_wandb: bool = True,
     wandb_group: str | None = None,
+    wandb_run=None,
 ) -> Path:
+    """Train one agent. Pass `wandb_run` to log into a run the caller owns (e.g. a sweep run)."""
+    if config.algorithm.lower() in POLICY_GRADIENT_ALGORITHMS:
+        from training.train_pg import train_pg_agent
+
+        return train_pg_agent(config, run_name, use_wandb, wandb_group, wandb_run)
     seed_everything(config.seed)
     env = create_env(config.env)
     state_dim, action_dim = get_space_dimensions(env)
-    agent_class = DDQNAgent if config.algorithm.lower() == "ddqn" else DQNAgent
-    agent = agent_class(state_dim, action_dim, config)
+    agent = make_agent(config, state_dim, action_dim)
     checkpoint_path = Path("checkpoints") / f"{run_name}.pt"
     csv_path = Path("results") / f"{run_name}_train.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    run = start_wandb(config, run_name, wandb_group) if use_wandb else None
+    owns_run = wandb_run is None
+    run = wandb_run if wandb_run is not None else (start_wandb(config, run_name, wandb_group) if use_wandb else None)
     recent_rewards: deque[float] = deque(maxlen=config.moving_average_window)
     total_steps = 0
     started_at = time.perf_counter()
@@ -89,4 +94,5 @@ def train_agent(
         return checkpoint_path
     finally:
         env.close()
-        finish_wandb(run)
+        if owns_run:
+            finish_wandb(run)

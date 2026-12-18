@@ -60,6 +60,22 @@ python -m scripts.run_experiments --env MountainCar-v0 --algorithm ddqn --experi
 
 For final report runs, repeat the selected configurations with W&B enabled and longer training. Constant epsilon values are exploration probabilities, so `0.999` means nearly random behavior throughout training; they are included for the requested comparison, but are unlikely to be strong final settings.
 
+## Assignment 4: A2C, PPO, SAC and tuning
+
+`--algorithm` also accepts `a2c`, `ppo` and `sac`. These train for a fixed number of environment steps (`--total-timesteps`, default 100,000; 200,000 for MountainCar) instead of a number of episodes. SAC is the discrete-action variant, since all three environments have discrete actions.
+
+```powershell
+python main.py train --algorithm ppo --env CartPole-v1 --gamma 0.99 --learning-rate 0.001
+python main.py train --algorithm sac --env Acrobot-v1 --total-timesteps 100000 --no-wandb
+python -m scripts.sweep --env CartPole-v1 --algorithm ppo
+python -m scripts.sweep --env CartPole-v1 --algorithm ppo --dry-run
+python -m scripts.a4_report
+```
+
+`scripts.sweep` (also `python main.py sweep ...`) grid-tunes the discount factor and learning rate for one environment and algorithm: gamma `0.5, 0.7, 0.9, 0.99` by learning rate `1e-3, 1e-4, 1e-5`, overridable with `--gammas` and `--learning-rates`. Each grid point is trained, then tested for 100 greedy episodes. With W&B it runs as a W&B Sweep (method `grid`); with `--no-wandb` it runs locally. Results go to `results/a4/<env>_<algo>_sweep_summary.json`. `scripts.a4_report` turns those summaries into test-duration figures, training curves, tuning heatmaps and `results/a4/summary_table.md`.
+
+`evaluate` and `record` work on checkpoints from any of the five algorithms.
+
 ## Output Naming
 
 New training outputs include their configuration, for example:
@@ -72,4 +88,4 @@ The filename fields are environment, algorithm, gamma, epsilon schedule, learnin
 
 ## Layout
 
-`agents/` contains the networks, replay buffer, DQN, and DDQN. `training/` contains environment utilities, training, evaluation, and W&B tracking. `config/defaults.py` holds the shared defaults. `scripts/` contains environment, smoke, Quickstart, experiment, plotting, and video utilities. `REPORT.md` and `submission.txt` are templates.
+`agents/` contains the networks, replay and rollout buffers, DQN, DDQN, A2C, PPO, and SAC. `training/` contains environment utilities, training, evaluation, and W&B tracking. `config/defaults.py` holds the shared defaults. `scripts/` contains environment, smoke, Quickstart, experiment, plotting, and video utilities. `REPORT.md` and `submission.txt` are templates.

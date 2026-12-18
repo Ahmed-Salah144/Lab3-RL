@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\Acrobot-v1_a2c_g0.99_lr0.0001_net128x128_steps100000_s42_20261217-190938.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 82.45,
+    "std": 18.055677777364107,
+    "min": 65,
+    "max": 191
+  },
+  "reward": {
+    "mean": -81.45,
+    "std": 18.055677777364107
+  }
+}

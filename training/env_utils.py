@@ -11,9 +11,9 @@ def create_env(env_name: str, render_mode: str | None = None) -> gym.Env:
 
 def get_space_dimensions(env: gym.Env) -> tuple[int, int]:
     if not isinstance(env.observation_space, gym.spaces.Box):
-        raise TypeError("DQN requires a Box observation space")
+        raise TypeError("The agents require a Box observation space")
     if not isinstance(env.action_space, gym.spaces.Discrete):
-        raise TypeError("DQN requires a Discrete action space")
+        raise TypeError("The agents require a Discrete action space")
     return int(np.prod(env.observation_space.shape)), int(env.action_space.n)
 
 

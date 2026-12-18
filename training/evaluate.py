@@ -6,8 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from agents.ddqn import DDQNAgent
-from agents.dqn import DQNAgent
+from agents.factory import make_agent
 from config.defaults import RLConfig
 from training.env_utils import create_env, get_space_dimensions
 from training.tracking import finish_wandb, log_metrics, start_wandb
@@ -28,8 +27,7 @@ def evaluate_checkpoint(
     base_seed = seed if seed is not None else config.seed
     env = create_env(config.env)
     state_dim, action_dim = get_space_dimensions(env)
-    agent_class = DDQNAgent if config.algorithm.lower() == "ddqn" else DQNAgent
-    agent = agent_class(state_dim, action_dim, config)
+    agent = make_agent(config, state_dim, action_dim)
     agent.load_checkpoint(checkpoint_path)
     stem = checkpoint_path.stem
     csv_path = Path("results") / f"{stem}_eval.csv"

@@ -3,8 +3,7 @@ from pathlib import Path
 
 import gymnasium as gym
 
-from agents.ddqn import DDQNAgent
-from agents.dqn import DQNAgent
+from agents.factory import make_agent
 from training.env_utils import create_env, get_space_dimensions
 from training.tracking import finish_wandb, start_wandb
 
@@ -24,8 +23,7 @@ def record(
     run = start_wandb(config, f"{checkpoint_file.stem}-video") if use_wandb else None
     env = create_env(config.env, render_mode="rgb_array")
     state_dim, action_dim = get_space_dimensions(env)
-    agent_class = DDQNAgent if config.algorithm.lower() == "ddqn" else DQNAgent
-    agent = agent_class(state_dim, action_dim, config)
+    agent = make_agent(config, state_dim, action_dim)
     agent.load_checkpoint(checkpoint_file)
     video_dir = Path("videos")
     video_dir.mkdir(parents=True, exist_ok=True)

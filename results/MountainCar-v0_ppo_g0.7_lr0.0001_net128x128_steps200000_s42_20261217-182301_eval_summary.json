@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.7_lr0.0001_net128x128_steps200000_s42_20261217-182301.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 200.0,
+    "std": 0.0,
+    "min": 200,
+    "max": 200
+  },
+  "reward": {
+    "mean": -200.0,
+    "std": 0.0
+  }
+}

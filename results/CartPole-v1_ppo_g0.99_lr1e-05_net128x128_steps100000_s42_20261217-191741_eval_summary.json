@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints\\CartPole-v1_ppo_g0.99_lr1e-05_net128x128_steps100000_s42_20261217-191741.pt",
+  "episodes": 100,
+  "episode_length": {
+    "mean": 321.02,
+    "std": 87.62761893375855,
+    "min": 207,
+    "max": 500
+  },
+  "reward": {
+    "mean": 321.02,
+    "std": 87.62761893375855
+  }
+}

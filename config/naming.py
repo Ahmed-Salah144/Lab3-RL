@@ -1,7 +1,7 @@
 from datetime import datetime
 import re
 
-from config.defaults import RLConfig
+from config.defaults import RLConfig, resolved_total_timesteps
 
 
 def _number(value: float) -> str:
@@ -14,6 +14,12 @@ def _safe(value: str) -> str:
 
 def experiment_name(config: RLConfig, timestamp: str | None = None) -> str:
     network = "x".join(str(width) for width in config.hidden_sizes)
+    if config.algorithm.lower() in {"a2c", "ppo", "sac"}:
+        stamp = timestamp or datetime.now().strftime("%Y%m%d-%H%M%S")
+        return _safe(
+            f"{config.env}_{config.algorithm}_g{_number(config.gamma)}_lr{_number(config.learning_rate)}"
+            f"_net{network}_steps{resolved_total_timesteps(config)}_s{config.seed}_{stamp}"
+        )
     if config.epsilon_mode == "constant":
         epsilon = f"epsc{_number(config.constant_epsilon)}"
     else:

@@ -1,0 +1,370 @@
+{
+  "env": "MountainCar-v0",
+  "algorithm": "ppo",
+  "best": {
+    "env": "MountainCar-v0",
+    "algorithm": "ppo",
+    "gamma": 0.5,
+    "learning_rate": 0.001,
+    "run_name": "MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238",
+    "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238.pt",
+    "train_csv": "results\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238_train.csv",
+    "eval_csv": "results\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238_eval.csv",
+    "training_wall_time": 305.98115850000613,
+    "training_episodes": 1000.0,
+    "training_steps": 200000.0,
+    "final_moving_average_reward": -200.0,
+    "eval": {
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 200.0,
+        "std": 0.0,
+        "min": 200,
+        "max": 200
+      },
+      "reward": {
+        "mean": -200.0,
+        "std": 0.0
+      }
+    }
+  },
+  "runs": [
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.5,
+      "learning_rate": 0.001,
+      "run_name": "MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238_eval.csv",
+      "training_wall_time": 305.98115850000613,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr0.001_net128x128_steps200000_s42_20261217-135238.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.5,
+      "learning_rate": 0.0001,
+      "run_name": "MountainCar-v0_ppo_g0.5_lr0.0001_net128x128_steps200000_s42_20261217-135805",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr0.0001_net128x128_steps200000_s42_20261217-135805.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.5_lr0.0001_net128x128_steps200000_s42_20261217-135805_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.5_lr0.0001_net128x128_steps200000_s42_20261217-135805_eval.csv",
+      "training_wall_time": 299.45061429999623,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr0.0001_net128x128_steps200000_s42_20261217-135805.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.5,
+      "learning_rate": 1e-05,
+      "run_name": "MountainCar-v0_ppo_g0.5_lr1e-05_net128x128_steps200000_s42_20261217-140317",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr1e-05_net128x128_steps200000_s42_20261217-140317.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.5_lr1e-05_net128x128_steps200000_s42_20261217-140317_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.5_lr1e-05_net128x128_steps200000_s42_20261217-140317_eval.csv",
+      "training_wall_time": 281.89755100000184,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.5_lr1e-05_net128x128_steps200000_s42_20261217-140317.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.7,
+      "learning_rate": 0.001,
+      "run_name": "MountainCar-v0_ppo_g0.7_lr0.001_net128x128_steps200000_s42_20261217-181913",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.7_lr0.001_net128x128_steps200000_s42_20261217-181913.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.7_lr0.001_net128x128_steps200000_s42_20261217-181913_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.7_lr0.001_net128x128_steps200000_s42_20261217-181913_eval.csv",
+      "training_wall_time": 219.57623449999664,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.7_lr0.001_net128x128_steps200000_s42_20261217-181913.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.7,
+      "learning_rate": 0.0001,
+      "run_name": "MountainCar-v0_ppo_g0.7_lr0.0001_net128x128_steps200000_s42_20261217-182301",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.7_lr0.0001_net128x128_steps200000_s42_20261217-182301.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.7_lr0.0001_net128x128_steps200000_s42_20261217-182301_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.7_lr0.0001_net128x128_steps200000_s42_20261217-182301_eval.csv",
+      "training_wall_time": 219.74375419999706,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.7_lr0.0001_net128x128_steps200000_s42_20261217-182301.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.7,
+      "learning_rate": 1e-05,
+      "run_name": "MountainCar-v0_ppo_g0.7_lr1e-05_net128x128_steps200000_s42_20261217-182647",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.7_lr1e-05_net128x128_steps200000_s42_20261217-182647.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.7_lr1e-05_net128x128_steps200000_s42_20261217-182647_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.7_lr1e-05_net128x128_steps200000_s42_20261217-182647_eval.csv",
+      "training_wall_time": 220.98050809999404,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.7_lr1e-05_net128x128_steps200000_s42_20261217-182647.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.9,
+      "learning_rate": 0.001,
+      "run_name": "MountainCar-v0_ppo_g0.9_lr0.001_net128x128_steps200000_s42_20261217-183033",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.9_lr0.001_net128x128_steps200000_s42_20261217-183033.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.9_lr0.001_net128x128_steps200000_s42_20261217-183033_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.9_lr0.001_net128x128_steps200000_s42_20261217-183033_eval.csv",
+      "training_wall_time": 220.79456619999837,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.9_lr0.001_net128x128_steps200000_s42_20261217-183033.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.9,
+      "learning_rate": 0.0001,
+      "run_name": "MountainCar-v0_ppo_g0.9_lr0.0001_net128x128_steps200000_s42_20261217-183420",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.9_lr0.0001_net128x128_steps200000_s42_20261217-183420.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.9_lr0.0001_net128x128_steps200000_s42_20261217-183420_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.9_lr0.0001_net128x128_steps200000_s42_20261217-183420_eval.csv",
+      "training_wall_time": 217.4946048999991,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.9_lr0.0001_net128x128_steps200000_s42_20261217-183420.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.9,
+      "learning_rate": 1e-05,
+      "run_name": "MountainCar-v0_ppo_g0.9_lr1e-05_net128x128_steps200000_s42_20261217-183802",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.9_lr1e-05_net128x128_steps200000_s42_20261217-183802.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.9_lr1e-05_net128x128_steps200000_s42_20261217-183802_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.9_lr1e-05_net128x128_steps200000_s42_20261217-183802_eval.csv",
+      "training_wall_time": 215.75847169999906,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.9_lr1e-05_net128x128_steps200000_s42_20261217-183802.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.99,
+      "learning_rate": 0.001,
+      "run_name": "MountainCar-v0_ppo_g0.99_lr0.001_net128x128_steps200000_s42_20261217-184144",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.99_lr0.001_net128x128_steps200000_s42_20261217-184144.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.99_lr0.001_net128x128_steps200000_s42_20261217-184144_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.99_lr0.001_net128x128_steps200000_s42_20261217-184144_eval.csv",
+      "training_wall_time": 216.22391309999512,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.99_lr0.001_net128x128_steps200000_s42_20261217-184144.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.99,
+      "learning_rate": 0.0001,
+      "run_name": "MountainCar-v0_ppo_g0.99_lr0.0001_net128x128_steps200000_s42_20261217-184525",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.99_lr0.0001_net128x128_steps200000_s42_20261217-184525.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.99_lr0.0001_net128x128_steps200000_s42_20261217-184525_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.99_lr0.0001_net128x128_steps200000_s42_20261217-184525_eval.csv",
+      "training_wall_time": 220.8404040000023,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.99_lr0.0001_net128x128_steps200000_s42_20261217-184525.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "MountainCar-v0",
+      "algorithm": "ppo",
+      "gamma": 0.99,
+      "learning_rate": 1e-05,
+      "run_name": "MountainCar-v0_ppo_g0.99_lr1e-05_net128x128_steps200000_s42_20261217-184912",
+      "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.99_lr1e-05_net128x128_steps200000_s42_20261217-184912.pt",
+      "train_csv": "results\\MountainCar-v0_ppo_g0.99_lr1e-05_net128x128_steps200000_s42_20261217-184912_train.csv",
+      "eval_csv": "results\\MountainCar-v0_ppo_g0.99_lr1e-05_net128x128_steps200000_s42_20261217-184912_eval.csv",
+      "training_wall_time": 222.13907570000447,
+      "training_episodes": 1000.0,
+      "training_steps": 200000.0,
+      "final_moving_average_reward": -200.0,
+      "eval": {
+        "checkpoint": "checkpoints\\MountainCar-v0_ppo_g0.99_lr1e-05_net128x128_steps200000_s42_20261217-184912.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 200.0,
+          "std": 0.0,
+          "min": 200,
+          "max": 200
+        },
+        "reward": {
+          "mean": -200.0,
+          "std": 0.0
+        }
+      }
+    }
+  ]
+}

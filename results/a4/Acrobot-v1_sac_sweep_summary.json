@@ -1,0 +1,370 @@
+{
+  "env": "Acrobot-v1",
+  "algorithm": "sac",
+  "best": {
+    "env": "Acrobot-v1",
+    "algorithm": "sac",
+    "gamma": 0.99,
+    "learning_rate": 0.001,
+    "run_name": "Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416",
+    "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416.pt",
+    "train_csv": "results\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416_train.csv",
+    "eval_csv": "results\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416_eval.csv",
+    "training_wall_time": 674.8785323999982,
+    "training_episodes": 559.0,
+    "training_steps": 99933.0,
+    "final_moving_average_reward": -105.69,
+    "eval": {
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416.pt",
+      "episodes": 100,
+      "episode_length": {
+        "mean": 81.57,
+        "std": 16.40686136956121,
+        "min": 62,
+        "max": 155
+      },
+      "reward": {
+        "mean": -80.57,
+        "std": 16.40686136956121
+      }
+    }
+  },
+  "runs": [
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.5,
+      "learning_rate": 0.001,
+      "run_name": "Acrobot-v1_sac_g0.5_lr0.001_net128x128_steps100000_s42_20261217-135238",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.5_lr0.001_net128x128_steps100000_s42_20261217-135238.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.5_lr0.001_net128x128_steps100000_s42_20261217-135238_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.5_lr0.001_net128x128_steps100000_s42_20261217-135238_eval.csv",
+      "training_wall_time": 931.6557299999986,
+      "training_episodes": 203.0,
+      "training_steps": 99561.0,
+      "final_moving_average_reward": -498.19,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.5_lr0.001_net128x128_steps100000_s42_20261217-135238.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.5,
+      "learning_rate": 0.0001,
+      "run_name": "Acrobot-v1_sac_g0.5_lr0.0001_net128x128_steps100000_s42_20261217-141305",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.5_lr0.0001_net128x128_steps100000_s42_20261217-141305.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.5_lr0.0001_net128x128_steps100000_s42_20261217-141305_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.5_lr0.0001_net128x128_steps100000_s42_20261217-141305_eval.csv",
+      "training_wall_time": 678.6292217000009,
+      "training_episodes": 200.0,
+      "training_steps": 99859.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.5_lr0.0001_net128x128_steps100000_s42_20261217-141305.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.5,
+      "learning_rate": 1e-05,
+      "run_name": "Acrobot-v1_sac_g0.5_lr1e-05_net128x128_steps100000_s42_20261217-142442",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.5_lr1e-05_net128x128_steps100000_s42_20261217-142442.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.5_lr1e-05_net128x128_steps100000_s42_20261217-142442_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.5_lr1e-05_net128x128_steps100000_s42_20261217-142442_eval.csv",
+      "training_wall_time": 642.442140500003,
+      "training_episodes": 200.0,
+      "training_steps": 99645.0,
+      "final_moving_average_reward": -499.8,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.5_lr1e-05_net128x128_steps100000_s42_20261217-142442.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.7,
+      "learning_rate": 0.001,
+      "run_name": "Acrobot-v1_sac_g0.7_lr0.001_net128x128_steps100000_s42_20261217-144542",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.7_lr0.001_net128x128_steps100000_s42_20261217-144542.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.7_lr0.001_net128x128_steps100000_s42_20261217-144542_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.7_lr0.001_net128x128_steps100000_s42_20261217-144542_eval.csv",
+      "training_wall_time": 723.3838909000042,
+      "training_episodes": 201.0,
+      "training_steps": 99973.0,
+      "final_moving_average_reward": -494.7,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.7_lr0.001_net128x128_steps100000_s42_20261217-144542.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.7,
+      "learning_rate": 0.0001,
+      "run_name": "Acrobot-v1_sac_g0.7_lr0.0001_net128x128_steps100000_s42_20261217-145801",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.7_lr0.0001_net128x128_steps100000_s42_20261217-145801.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.7_lr0.0001_net128x128_steps100000_s42_20261217-145801_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.7_lr0.0001_net128x128_steps100000_s42_20261217-145801_eval.csv",
+      "training_wall_time": 674.6511787999989,
+      "training_episodes": 200.0,
+      "training_steps": 99999.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.7_lr0.0001_net128x128_steps100000_s42_20261217-145801.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.7,
+      "learning_rate": 1e-05,
+      "run_name": "Acrobot-v1_sac_g0.7_lr1e-05_net128x128_steps100000_s42_20261217-150929",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.7_lr1e-05_net128x128_steps100000_s42_20261217-150929.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.7_lr1e-05_net128x128_steps100000_s42_20261217-150929_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.7_lr1e-05_net128x128_steps100000_s42_20261217-150929_eval.csv",
+      "training_wall_time": 663.2167990999951,
+      "training_episodes": 200.0,
+      "training_steps": 99673.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.7_lr1e-05_net128x128_steps100000_s42_20261217-150929.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.9,
+      "learning_rate": 0.001,
+      "run_name": "Acrobot-v1_sac_g0.9_lr0.001_net128x128_steps100000_s42_20261217-152048",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.9_lr0.001_net128x128_steps100000_s42_20261217-152048.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.9_lr0.001_net128x128_steps100000_s42_20261217-152048_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.9_lr0.001_net128x128_steps100000_s42_20261217-152048_eval.csv",
+      "training_wall_time": 682.9929106000054,
+      "training_episodes": 203.0,
+      "training_steps": 99998.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.9_lr0.001_net128x128_steps100000_s42_20261217-152048.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.9,
+      "learning_rate": 0.0001,
+      "run_name": "Acrobot-v1_sac_g0.9_lr0.0001_net128x128_steps100000_s42_20261217-154100",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.9_lr0.0001_net128x128_steps100000_s42_20261217-154100.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.9_lr0.0001_net128x128_steps100000_s42_20261217-154100_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.9_lr0.0001_net128x128_steps100000_s42_20261217-154100_eval.csv",
+      "training_wall_time": 683.3750246999989,
+      "training_episodes": 200.0,
+      "training_steps": 100000.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.9_lr0.0001_net128x128_steps100000_s42_20261217-154100.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.9,
+      "learning_rate": 1e-05,
+      "run_name": "Acrobot-v1_sac_g0.9_lr1e-05_net128x128_steps100000_s42_20261217-155240",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.9_lr1e-05_net128x128_steps100000_s42_20261217-155240.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.9_lr1e-05_net128x128_steps100000_s42_20261217-155240_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.9_lr1e-05_net128x128_steps100000_s42_20261217-155240_eval.csv",
+      "training_wall_time": 681.5645856999981,
+      "training_episodes": 205.0,
+      "training_steps": 99731.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.9_lr1e-05_net128x128_steps100000_s42_20261217-155240.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.99,
+      "learning_rate": 0.001,
+      "run_name": "Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416_eval.csv",
+      "training_wall_time": 674.8785323999982,
+      "training_episodes": 559.0,
+      "training_steps": 99933.0,
+      "final_moving_average_reward": -105.69,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr0.001_net128x128_steps100000_s42_20261217-160416.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 81.57,
+          "std": 16.40686136956121,
+          "min": 62,
+          "max": 155
+        },
+        "reward": {
+          "mean": -80.57,
+          "std": 16.40686136956121
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.99,
+      "learning_rate": 0.0001,
+      "run_name": "Acrobot-v1_sac_g0.99_lr0.0001_net128x128_steps100000_s42_20261217-161537",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr0.0001_net128x128_steps100000_s42_20261217-161537.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.99_lr0.0001_net128x128_steps100000_s42_20261217-161537_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.99_lr0.0001_net128x128_steps100000_s42_20261217-161537_eval.csv",
+      "training_wall_time": 669.0838618000053,
+      "training_episodes": 200.0,
+      "training_steps": 100000.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr0.0001_net128x128_steps100000_s42_20261217-161537.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "env": "Acrobot-v1",
+      "algorithm": "sac",
+      "gamma": 0.99,
+      "learning_rate": 1e-05,
+      "run_name": "Acrobot-v1_sac_g0.99_lr1e-05_net128x128_steps100000_s42_20261217-162659",
+      "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr1e-05_net128x128_steps100000_s42_20261217-162659.pt",
+      "train_csv": "results\\Acrobot-v1_sac_g0.99_lr1e-05_net128x128_steps100000_s42_20261217-162659_train.csv",
+      "eval_csv": "results\\Acrobot-v1_sac_g0.99_lr1e-05_net128x128_steps100000_s42_20261217-162659_eval.csv",
+      "training_wall_time": 666.5442098999993,
+      "training_episodes": 234.0,
+      "training_steps": 99873.0,
+      "final_moving_average_reward": -500.0,
+      "eval": {
+        "checkpoint": "checkpoints\\Acrobot-v1_sac_g0.99_lr1e-05_net128x128_steps100000_s42_20261217-162659.pt",
+        "episodes": 100,
+        "episode_length": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500,
+          "max": 500
+        },
+        "reward": {
+          "mean": -500.0,
+          "std": 0.0
+        }
+      }
+    }
+  ]
+}
