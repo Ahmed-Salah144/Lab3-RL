@@ -1,8 +1,9 @@
 Ahmed Salah Salem   1230008
 Osama Said ElNaggar 1230018
 https://github.com/Ahmed-Salah144/Lab3-RL
-https://forge.coreweave.com/wandb/osama-tawfik04-cairo-university/rl-lab3/
-https://forge.coreweave.com/wandb/ahmed10salah111-cairo-university/rl-lab3/
+Assignment 4 W&B (A2C/PPO/SAC): https://forge.coreweave.com/wandb/osama-tawfik04-cairo-university/rl-lab4/
+Assignment 3 W&B (DQN/DDQN, Osama): https://forge.coreweave.com/wandb/osama-tawfik04-cairo-university/rl-lab3/
+Assignment 3 W&B (DQN/DDQN, Ahmed): https://forge.coreweave.com/wandb/ahmed10salah111-cairo-university/rl-lab3/
 
 # Assignment 4: A2C, PPO and SAC with hyperparameter tuning
 
@@ -10,13 +11,14 @@ Report: REPORT_A4.md (in the repo root)
 Code: agents/a2c.py, agents/ppo.py, agents/sac.py, training/train_pg.py, scripts/sweep.py, scripts/a4_report.py
 Videos: Best_Videos/a4/ (best agent per model and environment; also on W&B in the runs named <run>-video)
 Figures and tables: results/a4/
-W&B charts: project rl-lab3 (first link above), groups a4-sweep-<env>-<model>, 12 grid runs each
+W&B charts: project rl-lab4 (Assignment 4 link above), groups a4-sweep-<env>-<model>, 12 grid runs each
 
 ## Outcome summary
 - Grid: gamma [0.5, 0.7, 0.9, 0.99] x learning rate [1e-3, 1e-4, 1e-5], 108 runs; every agent tested for 100 greedy episodes.
 - CartPole-v1: A2C, PPO and SAC all scored 500.0 +/- 0.0 in every test episode, better than Assignment 3's DQN (445.4 +/- 84.6) and DDQN (85.5 +/- 31.3).
 - Acrobot-v1: SAC 81.6 +/- 16.4, A2C 82.5 +/- 18.1, PPO 86.5 +/- 25.0 steps; same as Assignment 3's DQN (80.9) and DDQN (83.6). Only gamma 0.99 learns reliably.
 - MountainCar-v0 (no reward shaping): no run reached the flag, in training or testing (200 steps every episode). Assignment 3's DQN solved it in 100.6 +/- 12.8 steps.
+- MountainCar follow-up (report section 6): PPO with action repeat 32 (each action held for 32 steps), normalised inputs/rewards and 16 environments solved it in 3 of 3 seeds, about 102 steps, 100% of test episodes, with the reward unchanged. Discrete SAC with action repeat 16 also solved it in 3 of 3 seeds, about 100-102 steps. Videos: Best_Videos/a4/followup/
 - Training time per 100k steps: A2C about 1 min, PPO about 1.5 min, SAC about 11 min.
 - gamma 0.99, the best value in Assignment 3, is best or tied for best in every environment; the best learning rate depends on the model.
 

@@ -1,0 +1,12 @@
+{
+  "run": "MountainCar-v0_ppo_followup_norm_env16_steps1000000_s43",
+  "train_wall_time_s": 338.4,
+  "train_episodes": 4992,
+  "train_successes": 0,
+  "first_success_episode": null,
+  "test_mean_steps": 200.0,
+  "test_std_steps": 0.0,
+  "test_min": 200,
+  "test_max": 200,
+  "test_solved_pct": 0.0
+}

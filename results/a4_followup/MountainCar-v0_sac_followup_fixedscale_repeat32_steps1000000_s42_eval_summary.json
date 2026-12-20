@@ -1,0 +1,12 @@
+{
+  "run": "MountainCar-v0_sac_followup_fixedscale_repeat32_steps1000000_s42",
+  "train_wall_time_s": 594.4,
+  "train_episodes": 8114,
+  "train_successes": 7728,
+  "first_success_episode": 19,
+  "test_mean_steps": 102.06,
+  "test_std_steps": 11.608462430485789,
+  "test_min": 83,
+  "test_max": 112,
+  "test_solved_pct": 100.0
+}
