@@ -413,6 +413,10 @@ def plot(algo: str = "ppo") -> None:
     if algo == "sac":
         configs = [(f"k={k}", f"sac_followup_fixedscale_repeat{k}_") for k in (4, 8, 16, 32)]
         title = "MountainCar-v0 follow-up: discrete SAC with fixed input scaling, 1 env, 1M steps"
+    elif algo == "a2c":
+        configs = [("k=1 (no repeat, no reward norm)", "a2c_followup_norm_env")] + [
+            (f"k={k}", f"a2c_followup_norm_rnorm_repeat{k}_") for k in (16, 32)]
+        title = "MountainCar-v0 follow-up: A2C with normalised inputs and rewards, 16 envs, 1M steps"
     else:
         configs = [("k=1 (no repeat)", "ppo_followup_norm_rnorm_env")] + [
             (f"k={k}", f"ppo_followup_norm_rnorm_repeat{k}_") for k in (4, 8, 16, 32)]
@@ -469,7 +473,7 @@ def main() -> None:
     parser.add_argument("--action-repeat", type=int, default=1, help="hold each chosen action for k env steps")
     parser.add_argument("--video", metavar="CHECKPOINT", help="record one greedy episode of a saved agent")
     parser.add_argument("--summarize", action="store_true")
-    parser.add_argument("--plot", action="store_true", help="draw the PPO action-repeat figure")
+    parser.add_argument("--plot", action="store_true", help="draw the action-repeat figure of --algo (default ppo)")
     args = parser.parse_args()
     if args.summarize:
         summarize()

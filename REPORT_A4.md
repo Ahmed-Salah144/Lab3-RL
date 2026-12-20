@@ -4,7 +4,7 @@
 
 - **CartPole-v1:** all three models reach the 500-step limit in **all 100 test episodes** (500.0 ± 0.0). This beats the best Assignment 3 agents: DQN 445.4 ± 84.6 and DDQN 85.5 ± 31.3. γ=0.99 with lr=1e-3 gives a perfect agent for every model.
 - **Acrobot-v1:** all three models swing up in about 82–87 steps: SAC 81.6 ± 16.4, A2C 82.5 ± 18.1, PPO 86.5 ± 25.0. This equals Assignment 3 (DQN 80.9 ± 17.5, DDQN 83.6 ± 19.1); the gaps are smaller than one standard deviation. Only γ=0.99 learns reliably.
-- **MountainCar-v0:** **none of the 36 runs reached the flag**, in training or in testing (every episode lasted 200 steps). Assignment 3's DQN solved it (100.6 ± 12.8 steps). Without reward shaping, these policy-gradient models get no learning signal on this task. **Follow-up (section 6):** PPO with action repeat (holding each action for 32 steps), normalised inputs and rewards, and 16 environments solved it for all 3 seeds in about 102 steps, and discrete SAC with each action held for 16 steps solved it for all 3 seeds in about 100–102 steps. Both equal DQN, and neither changes the reward.
+- **MountainCar-v0:** **none of the 36 runs reached the flag**, in training or in testing (every episode lasted 200 steps). Assignment 3's DQN solved it (100.6 ± 12.8 steps). Without reward shaping, these policy-gradient models get no learning signal on this task. **Follow-up (section 6):** PPO with action repeat (holding each action for 32 steps), normalised inputs and rewards, and 16 environments solved it for all 3 seeds in about 102 steps, A2C with the same setup did the same (3 of 3 seeds, about 102–103 steps), and discrete SAC with each action held for 16 steps solved it for all 3 seeds in about 100–102 steps. All three equal DQN, and none changes the reward.
 - **Training cost:** A2C is the fastest (about 1 minute per 100k steps), then PPO (about 1.5 minutes), then SAC (about 11 minutes). SAC is the most sample-efficient on CartPole, but it is the slowest in wall time.
 - **Tuning:** γ=0.99, the best value in Assignment 3, is also the best or tied for best here in every environment. The best learning rate depends on the model: 1e-4 for A2C/PPO on Acrobot, against 1e-3 for DQN in Assignment 3.
 
@@ -177,7 +177,7 @@ Poorly suited, without help:
 2. **Undirected exploration.** A2C and PPO explore by sampling from their softmax policy, and SAC by maximising entropy. Both produce random dithering. Reaching the flag takes a coordinated swing of about 100 steps (left, then right, then left), and random actions almost never build enough momentum. The entropy bonus keeps the policy random, which does not help here. In 36,000 training episodes across the 36 runs, the car never got there.
 3. **A low γ makes it worse.** A horizon of 1/(1−γ) ≤ 10 steps (γ ≤ 0.9) cannot connect a swing to a reward 100 steps later, even if the flag were reached.
 
-Policy gradient can solve MountainCar with reward shaping (a bonus for height or speed), intrinsic or curiosity exploration bonuses, or the continuous-action version of the task. We kept to the plain task, as in Assignment 3, so the two assignments can be compared directly. Section 6 shows that, even on the plain task, PPO and SAC succeed once their exploration lasts longer in time (action repeat). Longer training alone did not help.
+Policy gradient can solve MountainCar with reward shaping (a bonus for height or speed), intrinsic or curiosity exploration bonuses, or the continuous-action version of the task. We kept to the plain task, as in Assignment 3, so the two assignments can be compared directly. Section 6 shows that, even on the plain task, A2C, PPO and SAC all succeed once their exploration lasts longer in time (action repeat). Longer training alone did not help.
 
 ### 4. Comparison with DDQN (Assignment 3)
 
@@ -187,7 +187,7 @@ DQN/DDQN clearly win here: 100.6 ± 12.8 (DQN) and 114.3 ± 7.8 (DDQN) steps, 10
 
 The tuning gives no answer for MountainCar: all 12 points failed for every model, so no grid point is better than another. Assignment 3's working value (γ=0.99, lr=1e-3) was in our grid and still failed with A2C, PPO and SAC. The results do agree with Assignment 3 on one point: γ ≤ 0.95 cannot solve this task, because the horizon is shorter than the swing. In MountainCar, the exploration method matters more than γ and lr.
 
-### 6. Follow-up experiment: can PPO solve MountainCar without reward shaping?
+### 6. Follow-up experiment: can policy gradient solve MountainCar without reward shaping?
 
 After the grid failed, we checked whether a better *training setup* could make policy gradient solve the plain task. The environment and its reward were never changed. Every run below uses 3 seeds (42, 43, 44), 1M environment steps (5× the grid's budget), γ=0.99, a 64×64 network, no entropy bonus, and the same 100-episode greedy test. Code: `scripts/mountaincar_followup.py`. W&B: project `rl-lab4`, groups `a4-followup-MountainCar-v0-*`.
 
@@ -240,12 +240,28 @@ We then gave discrete SAC (`agents/sac.py`, unchanged) the same action repeat. S
 - **Results:** SAC with k=16 reached 100.2–101.7 steps, the best policy-gradient MountainCar agent and equal to Assignment 3's DQN (100.6 ± 12.8). SAC costs more compute per step than PPO. Our wall times (10–30 minutes per run) are inflated because 12 runs shared the CPU, but every run that succeeded had learned within about 25–70 seconds.
 - **Video:** `Best_Videos/a4/followup/MountainCar-v0_sac_followup_fixedscale_repeat16_steps1000000_s42-episode-0.mp4` (91 steps), also on W&B in the run `…_sac_followup_fixedscale_repeat16_…_s42-video`.
 
-**Overall follow-up conclusion.** Both PPO and SAC solve plain MountainCar once each exploratory action lasts long enough to build momentum: 32 steps for PPO, 16 for SAC. The reward is never changed. What decides the outcome is whether random exploration reaches the flag at all, and an off-policy method with a replay buffer (SAC, like DQN) gets more out of the few early successes than an on-policy one (PPO, A2C).
+#### A2C with action repeat
+
+Finally, A2C (`agents/a2c.py`, unchanged) got the same changes as PPO: input and reward normalisation, 16 environments and action repeat k=16 and k=32. Its own settings follow the RL Baselines3 Zoo: RMSprop with lr 7e-4, one update every 5 decisions per environment, GAE λ=1.0 and no entropy bonus. 3 seeds, 1M environment steps. The first row is the A2C + (1) run from the table above.
+
+| A2C setup | Seeds that solved it | Training episodes reaching the flag | Learned by (100-episode average ≥ −150) | Test duration (100 episodes) |
+| --- | --- | --- | --- | --- |
+| (1), no repeat | 0 / 3 | 0 in every seed | never | 200 ± 0 (0% solved) |
+| (1) + (2) + repeat k=16 | 1 / 3 | 6 and 2 (failed seeds); 7,360 of 7,980 (seed 43) | seed 43: about 180k steps (episode 992) | seed 43: **104.2 ± 18.2** (100% solved, range 83–183); others 200 ± 0 |
+| **(1) + (2) + repeat k=32** | **3 / 3** | about 8,100–8,250 of 8,500 in every seed | **about 87–95k steps (episodes 506–548)** | **103.3 ± 11.6, 102.1 ± 11.6, 102.5 ± 11.7** (100% solved, range 83–112) |
+
+![A2C action-repeat follow-up](results/a4_followup/mountaincar_followup_a2c_action_repeat.png)
+
+- **A2C behaves like PPO.** It needs k=32 to be reliable, and at k=16 only seed 43 learns, the same seed as for PPO. The pattern from the PPO runs holds again: the seeds that learned reached the flag 50 or more times in their first 50,000 steps (k=32: 72–106 times; k=16 seed 43: 50), while the failed k=16 seeds reached it only 2 and 6 times and then collapsed to the failing policy. A2C and PPO are both on-policy, so neither can replay those rare early successes the way SAC does.
+- **Results:** with k=32, A2C equals PPO and Assignment 3's DQN: about 102–103 steps and 100% of test episodes solved for every seed. It even learned a little sooner than PPO (about 90k environment steps against about 120k) and trained in about 30 seconds per run. The k=16 seed 43 agent is less consistent than PPO's (std 18.2 against 9.7, with three test episodes near 183 steps), which fits A2C's noisier, unclipped updates.
+- **Video:** `Best_Videos/a4/followup/MountainCar-v0_a2c_followup_norm_rnorm_repeat32_env16_steps1000000_s43-episode-0.mp4` (91 steps), also on W&B in the run `…_a2c_followup_norm_rnorm_repeat32_…_s43-video`.
+
+**Overall follow-up conclusion.** A2C, PPO and SAC all solve plain MountainCar once each exploratory action lasts long enough to build momentum: 32 steps for A2C and PPO, 16 for SAC. The reward is never changed. What decides the outcome is whether random exploration reaches the flag at all, and an off-policy method with a replay buffer (SAC, like DQN) gets more out of the few early successes than an on-policy one (PPO, A2C).
 
 ---
 
 ## Overall conclusions
 
 1. **Which model:** PPO is the best all-round choice. It is perfect on CartPole, matches DQN on Acrobot, trains in about 1.5 minutes, and is the most tolerant of bad hyperparameters. A2C is the fastest and does as well when tuned, but it is more sensitive to the learning rate. SAC learns from the fewest samples and gives the most consistent Acrobot agent, but costs about 8–12× more wall time.
-2. **Compared with DQN/DDQN:** policy gradient wins on CartPole, ties on Acrobot, and loses on MountainCar. The difference comes from exploration: undirected stochastic policies work when random behaviour sometimes reaches the reward, and fail when it does not. The MountainCar follow-up confirms it: once each action was held for 32 steps (PPO) or 16 steps (SAC), so random behaviour sometimes reached the flag, both matched DQN (about 100–102 steps, 3 of 3 seeds). SAC needed less help because its replay buffer reuses the rare early successes, as DQN's does.
+2. **Compared with DQN/DDQN:** policy gradient wins on CartPole, ties on Acrobot, and loses on MountainCar. The difference comes from exploration: undirected stochastic policies work when random behaviour sometimes reaches the reward, and fail when it does not. The MountainCar follow-up confirms it: once each action was held for 32 steps (A2C and PPO) or 16 steps (SAC), so random behaviour sometimes reached the flag, all three matched DQN (about 100–102 steps, 3 of 3 seeds). SAC needed less help because its replay buffer reuses the rare early successes, as DQN's does.
 3. **Tuning:** the discount factor depends on the task and transfers between assignments: γ=0.99 is the safe choice in all three environments. The learning rate depends on the algorithm and does not transfer exactly. lr=1e-5 is too small for a 100k-step budget in most cases: it failed everywhere on Acrobot, and on CartPole it worked only for SAC (γ=0.7 and 0.9) and PPO (γ=0.5).

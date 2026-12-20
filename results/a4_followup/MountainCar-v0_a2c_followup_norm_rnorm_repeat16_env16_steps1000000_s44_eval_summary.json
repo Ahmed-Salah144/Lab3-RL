@@ -1,0 +1,12 @@
+{
+  "run": "MountainCar-v0_a2c_followup_norm_rnorm_repeat16_env16_steps1000000_s44",
+  "train_wall_time_s": 29.1,
+  "train_episodes": 4993,
+  "train_successes": 2,
+  "first_success_episode": 33,
+  "test_mean_steps": 200.0,
+  "test_std_steps": 0.0,
+  "test_min": 200,
+  "test_max": 200,
+  "test_solved_pct": 0.0
+}
