@@ -1,0 +1,12 @@
+{
+  "run": "MountainCar-v0_a2c_followup_lecture+obsnorm_repeat32_env16_steps1000000_s42",
+  "train_wall_time_s": 23.4,
+  "train_episodes": 5021,
+  "train_successes": 115,
+  "first_success_episode": 1,
+  "test_mean_steps": 200.0,
+  "test_std_steps": 0.0,
+  "test_min": 200,
+  "test_max": 200,
+  "test_solved_pct": 0.0
+}

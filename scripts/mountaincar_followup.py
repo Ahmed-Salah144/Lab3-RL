@@ -8,6 +8,8 @@ MountainCar-v0 configurations:
 
 Train and test one agent:
     python -m scripts.mountaincar_followup --algo ppo --seed 42
+A2C exactly as in lecture 08 (1-step advantage, raw inputs/rewards), with action repeat:
+    python -m scripts.mountaincar_followup --algo a2c --lecture --action-repeat 32 --seed 42
 Summarise every finished run:
     python -m scripts.mountaincar_followup --summarize
 """
@@ -99,22 +101,44 @@ def compute_gae(rewards, values, dones, bootstraps, last_values, gamma, lam):
     return advantages, advantages + values
 
 
+class IdentityNorm(RunningNorm):
+    """No input normalisation (mean 0, std 1, never updated): the raw position and velocity go to the network."""
+
+    def update(self, batch: np.ndarray) -> None:
+        pass
+
+
 def train(algo: str, seed: int, total_steps: int, n_envs: int, use_wandb: bool, norm_reward: bool = False,
-          action_repeat: int = 1) -> Path:
+          action_repeat: int = 1, lecture: bool = False,
+          lecture_add: tuple[str, ...] = ()) -> Path:
     """`action_repeat` k: the agent picks an action every k environment steps and holds it (frame skip).
     The environment and its reward are unchanged; one agent transition sums the k rewards."""
     torch.set_num_threads(1)
     seed_everything(seed)
     config = make_config(algo, seed)
     config.total_timesteps = total_steps
-    tag = ("norm_rnorm" if norm_reward else "norm") + (f"_repeat{action_repeat}" if action_repeat > 1 else "")
+    if lecture:
+        # A2C exactly as in lecture 08 (slides 49-53): 1-step advantage A = r + gamma*V(s') - V(s),
+        # actor loss -log pi(a|s) * A, critic loss 0.5 * A^2, Adam, raw inputs and rewards, no clipping, no entropy.
+        if algo != "a2c":
+            raise ValueError("--lecture is only defined for A2C")
+        config.n_steps = 1
+        config.gae_lambda = 1.0
+        config.pg_max_grad_norm = float("inf")
+        norm_reward = "rnorm" in lecture_add  # diagnostic: add back one non-lecture change at a time
+        if "clip" in lecture_add:
+            config.pg_max_grad_norm = 0.5
+        if "nstep5" in lecture_add:
+            config.n_steps = 5
+    tag = ("lecture" + "".join(f"+{x}" for x in lecture_add) if lecture else "norm_rnorm" if norm_reward else "norm") + (
+        f"_repeat{action_repeat}" if action_repeat > 1 else "")
     run_name = f"{ENV_NAME}_{algo}_followup_{tag}_env{n_envs}_steps{total_steps}_s{seed}"
     envs = [gym.make(ENV_NAME) for _ in range(n_envs)]
     agent = make_agent(config, 2, 3)
-    if algo == "a2c":
+    if algo == "a2c" and (not lecture or "rmsprop" in lecture_add):  # the lecture version keeps Adam
         params = list(agent.actor.parameters()) + list(agent.critic.parameters())
         agent.optimizer = torch.optim.RMSprop(params, lr=config.learning_rate, alpha=0.99, eps=1e-5)
-    norm = RunningNorm(2)
+    norm = IdentityNorm(2) if lecture and "obsnorm" not in lecture_add else RunningNorm(2)
     # Reward scaling as in SB3 VecNormalize: divide by the running std of the discounted return.
     # The reward itself is unchanged (logged and tested on raw values); only the learning signal is rescaled.
     ret_norm = RunningNorm(1)
@@ -124,6 +148,8 @@ def train(algo: str, seed: int, total_steps: int, n_envs: int, use_wandb: bool, 
     group = f"a4-followup-{ENV_NAME}-{algo}" + ("-rnorm" if norm_reward else "")
     if action_repeat > 1:
         group = f"a4-followup-{ENV_NAME}-{algo}-repeat{action_repeat}"
+    if lecture:
+        group = f"a4-followup-{ENV_NAME}-a2c-lecture" + (f"-repeat{action_repeat}" if action_repeat > 1 else "")
     run = start_wandb(config, run_name, group) if use_wandb else None
 
     raw_obs = np.stack([env.reset(seed=seed * 1000 + i)[0] for i, env in enumerate(envs)])
@@ -414,9 +440,9 @@ def plot(algo: str = "ppo") -> None:
         configs = [(f"k={k}", f"sac_followup_fixedscale_repeat{k}_") for k in (4, 8, 16, 32)]
         title = "MountainCar-v0 follow-up: discrete SAC with fixed input scaling, 1 env, 1M steps"
     elif algo == "a2c":
-        configs = [("k=1 (no repeat, no reward norm)", "a2c_followup_norm_env")] + [
-            (f"k={k}", f"a2c_followup_norm_rnorm_repeat{k}_") for k in (16, 32)]
-        title = "MountainCar-v0 follow-up: A2C with normalised inputs and rewards, 16 envs, 1M steps"
+        configs = [("k=1 (no repeat)", "a2c_followup_lecture_env")] + [
+            (f"k={k}", f"a2c_followup_lecture_repeat{k}_") for k in (16, 32)]
+        title = "MountainCar-v0 follow-up: A2C as in lecture 08 (1-step advantage, raw inputs and rewards), 16 envs, 1M steps"
     else:
         configs = [("k=1 (no repeat)", "ppo_followup_norm_rnorm_env")] + [
             (f"k={k}", f"ppo_followup_norm_rnorm_repeat{k}_") for k in (4, 8, 16, 32)]
@@ -471,6 +497,10 @@ def main() -> None:
     parser.add_argument("--no-wandb", action="store_true")
     parser.add_argument("--norm-reward", action="store_true", help="also rescale rewards by the return std")
     parser.add_argument("--action-repeat", type=int, default=1, help="hold each chosen action for k env steps")
+    parser.add_argument("--lecture", action="store_true",
+                        help="A2C as in lecture 08: 1-step advantage, Adam, raw inputs/rewards, no clipping")
+    parser.add_argument("--lecture-add", nargs="*", default=[], choices=("obsnorm", "rnorm", "clip", "nstep5", "rmsprop"),
+                        help="diagnostic: lecture A2C plus these non-lecture changes")
     parser.add_argument("--video", metavar="CHECKPOINT", help="record one greedy episode of a saved agent")
     parser.add_argument("--summarize", action="store_true")
     parser.add_argument("--plot", action="store_true", help="draw the action-repeat figure of --algo (default ppo)")
@@ -490,7 +520,8 @@ def main() -> None:
         train_sac(args.seed, args.steps, args.action_repeat, use_wandb=not args.no_wandb)
         return
     train(args.algo, args.seed, args.steps, args.n_envs, use_wandb=not args.no_wandb, norm_reward=args.norm_reward,
-          action_repeat=args.action_repeat)
+          action_repeat=args.action_repeat, lecture=args.lecture,
+          lecture_add=tuple(args.lecture_add))
 
 
 if __name__ == "__main__":
