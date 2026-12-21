@@ -9,7 +9,7 @@ import torch
 from agents.factory import make_agent
 from config.defaults import RLConfig
 from training.env_utils import create_env, get_space_dimensions
-from training.tracking import finish_wandb, log_metrics, start_wandb
+from training.tracking import finish_wandb, start_wandb
 
 
 def evaluate_checkpoint(
@@ -17,6 +17,7 @@ def evaluate_checkpoint(
     episodes: int | None = None,
     seed: int | None = None,
     use_wandb: bool = True,
+    wandb_run=None,
 ) -> tuple[Path, Path]:
     checkpoint_path = Path(checkpoint_path)
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
@@ -33,7 +34,11 @@ def evaluate_checkpoint(
     csv_path = Path("results") / f"{stem}_eval.csv"
     summary_path = Path("results") / f"{stem}_eval_summary.json"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    run = start_wandb(config, f"{stem}-eval") if use_wandb else None
+    owns_run = wandb_run is None
+    run = wandb_run if wandb_run is not None else (start_wandb(config, f"{stem}-eval") if use_wandb else None)
+    if run is not None:
+        run.define_metric("eval_episode", hidden=True)
+        run.define_metric("eval_reward", step_metric="eval_episode")
     rewards: list[float] = []
     lengths: list[int] = []
 
@@ -55,7 +60,8 @@ def evaluate_checkpoint(
                 rewards.append(reward_total)
                 lengths.append(length)
                 writer.writerow({"episode": episode + 1, "reward": reward_total, "episode_length": length})
-                log_metrics(run, {"eval/reward": reward_total, "eval/episode_length": length}, step=episode + 1)
+                if run is not None:
+                    run.log({"eval_episode": episode + 1, "eval_reward": reward_total})
 
         summary = {
             "checkpoint": str(checkpoint_path),
@@ -69,19 +75,22 @@ def evaluate_checkpoint(
             "reward": {"mean": float(np.mean(rewards)), "std": float(np.std(rewards))},
         }
         summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        log_metrics(
-            run,
-            {
-                "eval/episode_length_mean": summary["episode_length"]["mean"],
-                "eval/episode_length_std": summary["episode_length"]["std"],
-                "eval/reward_mean": summary["reward"]["mean"],
-                "eval/reward_std": summary["reward"]["std"],
-            },
-        )
+        if run is not None:
+            results = {
+                "episode_length_mean": summary["episode_length"]["mean"],
+                "episode_length_std": summary["episode_length"]["std"],
+                "episode_length_min": summary["episode_length"]["min"],
+                "episode_length_max": summary["episode_length"]["max"],
+                "reward_mean": summary["reward"]["mean"],
+                "reward_std": summary["reward"]["std"],
+            }
+            # One value per run and key, so W&B draws one bar per run in each chart.
+            run.log({f"eval_stats/{name}": value for name, value in results.items()})
         print(json.dumps(summary, indent=2))
         print(f"Evaluation CSV saved to {csv_path}")
         print(f"Summary saved to {summary_path}")
         return csv_path, summary_path
     finally:
         env.close()
-        finish_wandb(run)
+        if owns_run:
+            finish_wandb(run)

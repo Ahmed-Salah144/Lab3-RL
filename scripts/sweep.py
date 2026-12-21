@@ -5,7 +5,7 @@ Grid:
   learning_rate in [1e-3, 1e-4, 1e-5]
 
 Example:
-  python -m scripts.sweep --env CartPole-v1 --algorithm ppo --steps 100000
+  python -m scripts.sweep --env CartPole-v1 --algorithm ppo --episodes 500
 """
 import argparse
 import csv
@@ -19,10 +19,11 @@ from config.defaults import RLConfig, default_config
 from config.naming import experiment_name
 from training.evaluate import evaluate_checkpoint
 from training.record import record
+from training.tracking import configure_wandb_metrics
 from training.train import train_agent
 
 ENVIRONMENTS = ("CartPole-v1", "Acrobot-v1", "MountainCar-v0")
-SWEEP_METRIC = "eval/reward_mean"
+SWEEP_METRIC = "eval_stats/reward_mean"
 
 
 def _last_training_row(checkpoint_path: Path) -> dict[str, float]:
@@ -47,21 +48,11 @@ def run_grid_point(base: RLConfig, gamma: float, learning_rate: float, group: st
     print(f"\n=== {config.env} {config.algorithm}: gamma={config.gamma:g}, learning_rate={config.learning_rate:g} ===")
     checkpoint_path = train_agent(config, run_name, use_wandb=False, wandb_group=group, wandb_run=wandb_run)
     last_row = _last_training_row(checkpoint_path)
-    eval_csv, summary_path = evaluate_checkpoint(checkpoint_path, episodes=config.eval_episodes, use_wandb=False)
+    eval_csv, summary_path = evaluate_checkpoint(
+        checkpoint_path, episodes=config.eval_episodes, use_wandb=False, wandb_run=wandb_run
+    )
     evaluation = json.loads(summary_path.read_text(encoding="utf-8"))
     video_paths = record(checkpoint_path, episodes=1, seed=config.seed, use_wandb=False, wandb_run=wandb_run)
-    if wandb_run is not None:
-        wandb_run.log(
-            {
-                "eval/reward_mean": evaluation["reward"]["mean"],
-                "eval/reward_std": evaluation["reward"]["std"],
-                "eval/episode_length_mean": evaluation["episode_length"]["mean"],
-                "eval/episode_length_std": evaluation["episode_length"]["std"],
-                "eval/episode_length_min": evaluation["episode_length"]["min"],
-                "eval/episode_length_max": evaluation["episode_length"]["max"],
-                "train/wall_time": last_row.get("training_wall_time", 0.0),
-            }
-        )
     return {
         "env": config.env,
         "algorithm": config.algorithm,
@@ -72,9 +63,9 @@ def run_grid_point(base: RLConfig, gamma: float, learning_rate: float, group: st
         "train_csv": str(Path("results") / f"{run_name}_train.csv"),
         "eval_csv": str(eval_csv),
         "videos": [str(path) for path in video_paths],
-        "training_wall_time": last_row.get("training_wall_time"),
+        "training_wall_time_seconds": last_row.get("training_wall_time_seconds"),
         "training_episodes": last_row.get("episode"),
-        "training_steps": last_row.get("total_steps"),
+        "training_env_steps": last_row.get("env_steps"),
         "final_moving_average_reward": last_row.get("moving_average_reward"),
         "eval": evaluation,
     }
@@ -83,17 +74,17 @@ def run_grid_point(base: RLConfig, gamma: float, learning_rate: float, group: st
 def run_sweep(
     env: str,
     algorithm: str,
-    steps: int,
+    episodes: int,
     seed: int = 42,
     use_wandb: bool = True,
     dry_run: bool = False,
 ) -> Path | None:
-    base = replace(default_config(), env=env, algorithm=algorithm, total_timesteps=steps, seed=seed)
+    base = replace(default_config(), env=env, algorithm=algorithm, train_episodes=episodes, seed=seed)
     gammas = base.pg_sweep_values["gamma"]
     learning_rates = base.pg_sweep_values["learning_rate"]
     grid = list(product(gammas, learning_rates))
     group = f"a4-sweep-{env}-{algorithm}"
-    print(f"Sweep {group}: {len(grid)} runs, {steps} environment steps each")
+    print(f"Sweep {group}: {len(grid)} runs, {episodes} training episodes each")
     for gamma, learning_rate in grid:
         print(f"  gamma={gamma:g}  learning_rate={learning_rate:g}")
     if dry_run:
@@ -133,6 +124,7 @@ def run_sweep(
 
             def sweep_run() -> None:
                 with wandb.init(group=group) as run:
+                    configure_wandb_metrics(run)
                     results.append(run_grid_point(base, run.config["gamma"], run.config["learning_rate"], group, run))
                     save()
 
@@ -162,7 +154,7 @@ def run_sweep(
 def add_sweep_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--env", required=True, choices=ENVIRONMENTS)
     parser.add_argument("--algorithm", required=True, choices=ALGORITHMS)
-    parser.add_argument("--steps", type=int, required=True, help="Environment steps per run")
+    parser.add_argument("--episodes", type=int, required=True, help="Training episodes per run")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--no-wandb", action="store_true", help="Run the grid locally without W&B")
     parser.add_argument("--dry-run", action="store_true", help="Print the 9-run grid and exit")
@@ -172,7 +164,7 @@ def run_from_args(args: argparse.Namespace) -> None:
     run_sweep(
         env=args.env,
         algorithm=args.algorithm,
-        steps=args.steps,
+        episodes=args.episodes,
         seed=args.seed,
         use_wandb=not args.no_wandb,
         dry_run=args.dry_run,

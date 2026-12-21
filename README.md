@@ -38,32 +38,42 @@ The sweep script runs the Assignment 4 grid:
 | Discount factor (`gamma`) | `0.5`, `0.7`, `0.9` |
 | Learning rate (`learning_rate`) | `1e-3`, `1e-4`, `1e-5` |
 
-Run a 9-run sweep by passing `--env`, `--algorithm`, and `--steps`:
+Run a 9-run sweep by passing `--env`, `--algorithm`, and `--episodes`:
 
 ```powershell
-python -m scripts.sweep --env CartPole-v1 --algorithm ppo --steps 100000
-python -m scripts.sweep --env Acrobot-v1 --algorithm sac --steps 100000
-python -m scripts.sweep --env MountainCar-v0 --algorithm a2c --steps 200000
+python -m scripts.sweep --env CartPole-v1 --algorithm ppo --episodes 500
+python -m scripts.sweep --env Acrobot-v1 --algorithm sac --episodes 500
+python -m scripts.sweep --env MountainCar-v0 --algorithm a2c --episodes 500
 ```
 
 You can also invoke it through `main.py`, preview the grid with `--dry-run`, set `--seed`, or disable W&B with `--no-wandb`:
 
 ```powershell
-python main.py sweep --env CartPole-v1 --algorithm ppo --steps 100000 --dry-run
-python main.py sweep --env CartPole-v1 --algorithm ppo --steps 100000 --no-wandb
+python main.py sweep --env CartPole-v1 --algorithm ppo --episodes 500 --dry-run
+python main.py sweep --env CartPole-v1 --algorithm ppo --episodes 500 --no-wandb
 ```
 
 For **each** of the 9 grid points, the sweep:
-1. Trains the agent for `--steps` environment steps.
-2. Evaluates the trained agent for **100 greedy episodes**, tracking reward and test episode duration (`eval/episode_length_{mean,std,min,max}`).
+1. Trains the agent for `--episodes` episodes.
+2. Evaluates the trained agent for **100 greedy episodes**, tracking reward and test episode duration (`eval_summary/episode_length_steps_{mean,std,min,max}`).
 3. Records 1 greedy episode using Gymnasium's `RecordVideo` wrapper under `videos/` (and uploads it to that W&B run as `video/agent`).
 
 With W&B enabled, the 9 runs are logged as a W&B grid Sweep (`a4-sweep-<env>-<algorithm>`). Sweep summaries are saved to `results/a4/<env>_<algorithm>_sweep_summary.json`.
 
+## W&B Metric & Axis Naming
+
+Only the following charts are logged to W&B (using `wandb.define_metric` so episodes and environment steps are never mixed up):
+
+- `episode_length` vs `episode`
+- `loss` vs `step` (environment steps)
+- `training_time_seconds` vs `step` (environment steps)
+
+Note: `epsilon` is not logged because A2C, PPO, and SAC are policy-gradient / entropy-based algorithms and do not use ε-greedy exploration (DQN/DDQN were removed). Evaluation and training summaries are recorded in `run.summary` (no extra charts) and saved locally under `results/`.
+
 ## Single-Run Commands
 
 ```powershell
-python main.py train --algorithm ppo --env CartPole-v1 --gamma 0.9 --learning-rate 0.001 --total-timesteps 100000
+python main.py train --algorithm ppo --env CartPole-v1 --gamma 0.9 --learning-rate 0.001 --episodes 500
 python main.py evaluate --checkpoint checkpoints/CartPole-v1_ppo_RUN.pt --episodes 100
 python main.py record --checkpoint checkpoints/CartPole-v1_ppo_RUN.pt --episodes 1
 ```
@@ -73,8 +83,7 @@ Available CLI flags on `main.py` (`train`, `evaluate`, `record`):
 - `--env` (`CartPole-v1`, `Acrobot-v1`, `MountainCar-v0`)
 - `--gamma`
 - `--learning-rate`
-- `--total-timesteps` (for `train`; default `100,000`, or `200,000` for `MountainCar-v0`)
-- `--episodes` (for `evaluate` and `record`; evaluation defaults to `100`)
+- `--episodes` (for `train` default `500`, `evaluate` default `100`, `record` default `1`)
 - `--seed`
 - `--checkpoint` (required for `evaluate` and `record`)
 - `--no-wandb`
@@ -84,7 +93,7 @@ Available CLI flags on `main.py` (`train`, `evaluate`, `record`):
 Training checkpoints and logs encode the run configuration:
 
 ```text
-CartPole-v1_ppo_g0.9_lr0.001_net128x128_steps100000_s42_20261221-220000.pt
+CartPole-v1_ppo_g0.9_lr0.001_net128x128_ep500_s42_20261221-220000.pt
 ```
 
 - `checkpoints/` — saved `.pt` model checkpoints

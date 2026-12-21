@@ -15,11 +15,11 @@ class RLConfig:
     seed: int = 42
     eval_episodes: int = 100
     moving_average_window: int = 100
-    wandb_project: str = "rl-lab3"
+    wandb_project: str = "rl-lab4-tests"
     wandb_entity: str | None = None
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
     # Policy-gradient settings (A2C / PPO / SAC). Only slide-specified parameters and essential defaults.
-    total_timesteps: int | None = None  # None -> per-environment default, see resolved_total_timesteps
+    train_episodes: int | None = None  # None -> per-environment default, see resolved_train_episodes
     n_steps: int | None = None  # rollout length; None -> 16 for A2C, 1024 for PPO
     clip_ratio: float = 0.2  # PPO-Clip epsilon (slides 58-62)
     ppo_epochs: int = 10  # Adam passes per PPO rollout (slide 61)
@@ -37,13 +37,13 @@ def default_config() -> RLConfig:
     return RLConfig()
 
 
-DEFAULT_TOTAL_TIMESTEPS = {"CartPole-v1": 100_000, "Acrobot-v1": 100_000, "MountainCar-v0": 200_000}
+DEFAULT_TRAIN_EPISODES = {"CartPole-v1": 500, "Acrobot-v1": 500, "MountainCar-v0": 500}
 
 
-def resolved_total_timesteps(config: RLConfig) -> int:
-    if config.total_timesteps is not None:
-        return config.total_timesteps
-    return DEFAULT_TOTAL_TIMESTEPS.get(config.env, 100_000)
+def resolved_train_episodes(config: RLConfig) -> int:
+    if config.train_episodes is not None:
+        return config.train_episodes
+    return DEFAULT_TRAIN_EPISODES.get(config.env, 500)
 
 
 def resolved_n_steps(config: RLConfig) -> int:
