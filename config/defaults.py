@@ -24,7 +24,7 @@ class RLConfig:
     clip_ratio: float = 0.2  # PPO-Clip epsilon (slides 58-62)
     ppo_epochs: int = 10  # Adam passes per PPO rollout (slide 61)
     minibatch_size: int = 64  # minibatch size for PPO updates (slide 61)
-    sac_alpha: float = 0.2  # fixed SAC entropy regularization factor alpha (slides 38-44)
+    sac_alpha: float = 0.05  # fixed SAC entropy regularization factor alpha (slides 38-44)
     pg_sweep_values: dict[str, tuple[float, ...]] = field(
         default_factory=lambda: {
             "gamma": (0.5, 0.7, 0.9),

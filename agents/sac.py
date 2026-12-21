@@ -13,11 +13,14 @@ from config.defaults import RLConfig
 
 
 class SACAgent:
-    """Soft Actor-Critic (slides 37-44), discrete-action form (slide 42 note).
+    """Soft Actor-Critic (Lecture 9, slides 36-44), adapted to discrete actions.
 
-    Uses 3 networks (1 actor + 2 critics) and a fixed entropy regularization factor alpha,
-    as described in the course slides. With discrete actions the expectation over actions is
-    computed exactly from the categorical probabilities, so no reparameterization is needed.
+    1 actor and 2 critics. Each critic takes (s, a) and outputs one Q(s, a) (slide 44).
+    Both losses use actions sampled from the policy (slide 44).
+
+    Adaptation: the slide's Normal/tanh reparameterization needs continuous actions.
+    Here the actor is categorical, and its gradient uses the log-probability
+    (score-function) policy gradient of Lecture 8.
     """
 
     on_policy = False
@@ -28,10 +31,10 @@ class SACAgent:
         self.config = config
         self.device = torch.device(config.device)
         hidden = config.hidden_sizes
-        # Slide 43: 3 networks (2 critics estimating Q, 1 actor estimating pi).
+        # Slide 43: 3 networks. Slide 44: critic inputs are state and action.
         self.actor = QNetwork(state_dim, action_dim, hidden).to(self.device)
-        self.q1 = QNetwork(state_dim, action_dim, hidden).to(self.device)
-        self.q2 = QNetwork(state_dim, action_dim, hidden).to(self.device)
+        self.q1 = QNetwork(state_dim + action_dim, 1, hidden).to(self.device)
+        self.q2 = QNetwork(state_dim + action_dim, 1, hidden).to(self.device)
         self.actor_optimizer = torch.optim.Adam(self.actor.parameters(), lr=config.learning_rate)
         self.q_optimizer = torch.optim.Adam(
             list(self.q1.parameters()) + list(self.q2.parameters()), lr=config.learning_rate
@@ -42,6 +45,11 @@ class SACAgent:
 
     def _as_tensor(self, state: np.ndarray) -> torch.Tensor:
         return torch.as_tensor(state, dtype=torch.float32, device=self.device).unsqueeze(0)
+
+    def _q(self, critic: nn.Module, states: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
+        """Q(s, a) for integer actions of shape (batch,), fed to the critic as one-hot."""
+        one_hot = nn.functional.one_hot(actions, self.action_dim).float()
+        return critic(torch.cat([states, one_hot], dim=1)).squeeze(1)
 
     @torch.no_grad()
     def act(self, state: np.ndarray) -> int:
@@ -58,29 +66,39 @@ class SACAgent:
         if len(self.replay_buffer) < config.batch_size:
             return None
         batch = self.replay_buffer.sample(config.batch_size)
-        alpha = self.alpha
+        actions = batch.actions.squeeze(1)
 
         # Slide 44 critic target: r + gamma * (min_i Q_i(s', a') - alpha * log pi(a'|s'))
         with torch.no_grad():
-            next_log_probs = torch.log_softmax(self.actor(batch.next_states), dim=1)
-            next_probs = next_log_probs.exp()
-            next_q = torch.min(self.q1(batch.next_states), self.q2(batch.next_states))
-            next_values = (next_probs * (next_q - alpha * next_log_probs)).sum(dim=1)
-            targets = batch.rewards + config.gamma * (1.0 - batch.terminated) * next_values
+            next_policy = Categorical(logits=self.actor(batch.next_states))
+            next_actions = next_policy.sample()  # a' from the current policy
+            next_q = torch.min(
+                self._q(self.q1, batch.next_states, next_actions),
+                self._q(self.q2, batch.next_states, next_actions),
+            )
+            soft_q = next_q - self.alpha * next_policy.log_prob(next_actions)
+            targets = batch.rewards + config.gamma * (1.0 - batch.terminated) * soft_q
 
-        q1_values = self.q1(batch.states).gather(1, batch.actions).squeeze(1)
-        q2_values = self.q2(batch.states).gather(1, batch.actions).squeeze(1)
+        q1_values = self._q(self.q1, batch.states, actions)
+        q2_values = self._q(self.q2, batch.states, actions)
         q_loss = nn.functional.mse_loss(q1_values, targets) + nn.functional.mse_loss(q2_values, targets)
         self.q_optimizer.zero_grad(set_to_none=True)
         q_loss.backward()
         self.q_optimizer.step()
 
-        # Slide 44 actor objective: maximize min_i Q_i(s, a) - alpha * log pi(a|s).
-        log_probs = torch.log_softmax(self.actor(batch.states), dim=1)
-        probs = log_probs.exp()
+        # Slide 44 actor objective: maximize min_i Q_i(s, a) - alpha * log pi(a|s),
+        # with a sampled from the current policy (not the replayed action).
+        policy = Categorical(logits=self.actor(batch.states))
+        new_actions = policy.sample()
+        log_probs = policy.log_prob(new_actions)
         with torch.no_grad():
-            min_q = torch.min(self.q1(batch.states), self.q2(batch.states))
-        actor_loss = (probs * (alpha * log_probs - min_q)).sum(dim=1).mean()
+            min_q = torch.min(
+                self._q(self.q1, batch.states, new_actions),
+                self._q(self.q2, batch.states, new_actions),
+            )
+            signal = min_q - self.alpha * log_probs
+        # A sampled discrete action passes no gradient through Q, so weight log pi by the signal.
+        actor_loss = -(log_probs * signal).mean()
         self.actor_optimizer.zero_grad(set_to_none=True)
         actor_loss.backward()
         self.actor_optimizer.step()
