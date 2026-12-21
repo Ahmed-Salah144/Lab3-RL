@@ -46,7 +46,7 @@ def evaluate_checkpoint(
                 reward_total = 0.0
                 length = 0
                 while True:
-                    action = agent.select_action(state, epsilon=0.0)
+                    action = agent.select_action(state)
                     state, reward, terminated, truncated, _ = env.step(action)
                     reward_total += float(reward)
                     length += 1

@@ -1,26 +1,29 @@
-import argparse
+from dataclasses import fields
 from pathlib import Path
 
 import gymnasium as gym
+import torch
 
 from agents.factory import make_agent
+from config.defaults import RLConfig
 from training.env_utils import create_env, get_space_dimensions
 from training.tracking import finish_wandb, start_wandb
 
 
 def record(
-    checkpoint_path: str,
+    checkpoint_path: str | Path,
     episodes: int = 1,
     seed: int | None = None,
     use_wandb: bool = True,
-) -> Path:
+    wandb_run=None,
+) -> list[Path]:
     checkpoint_file = Path(checkpoint_path)
-    checkpoint = __import__("torch").load(checkpoint_file, map_location="cpu", weights_only=False)
+    checkpoint = torch.load(checkpoint_file, map_location="cpu", weights_only=False)
     config_data = checkpoint["config"]
-    from config.defaults import RLConfig
-
-    config = RLConfig(**{key: value for key, value in config_data.items() if key in RLConfig.__dataclass_fields__})
-    run = start_wandb(config, f"{checkpoint_file.stem}-video") if use_wandb else None
+    valid_fields = {item.name for item in fields(RLConfig)}
+    config = RLConfig(**{key: value for key, value in config_data.items() if key in valid_fields})
+    owns_run = wandb_run is None
+    run = wandb_run if wandb_run is not None else (start_wandb(config, f"{checkpoint_file.stem}-video") if use_wandb else None)
     env = create_env(config.env, render_mode="rgb_array")
     state_dim, action_dim = get_space_dimensions(env)
     agent = make_agent(config, state_dim, action_dim)
@@ -42,7 +45,7 @@ def record(
         for episode in range(episodes):
             state, _ = video_env.reset(seed=(seed if seed is not None else config.seed) + episode)
             while True:
-                action = agent.select_action(state, epsilon=0.0)
+                action = agent.select_action(state)
                 state, _, terminated, truncated, _ = video_env.step(action)
                 if terminated or truncated:
                     break
@@ -54,25 +57,9 @@ def record(
 
         for video_path in video_paths:
             run.log({"video/agent": wandb.Video(str(video_path), format="mp4")})
-        finish_wandb(run)
+        if owns_run:
+            finish_wandb(run)
     print(f"Video saved under {video_dir}")
     if video_paths:
         print(f"Uploaded {len(video_paths)} video(s) to W&B run {run.name if run is not None else 'disabled'}")
-    return video_dir
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Record a greedy agent with Gymnasium RecordVideo")
-    parser.add_argument("--checkpoint", required=True)
-    parser.add_argument("--episodes", type=int, default=1)
-    parser.add_argument("--seed", type=int)
-    parser.add_argument("--no-wandb", action="store_true")
-    args = parser.parse_args()
-    try:
-        record(args.checkpoint, args.episodes, args.seed, use_wandb=not args.no_wandb)
-    except RuntimeError as exc:
-        parser.error(str(exc))
-
-
-if __name__ == "__main__":
-    main()
+    return video_paths

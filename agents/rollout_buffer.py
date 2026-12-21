@@ -13,7 +13,7 @@ class RolloutBatch(NamedTuple):
 
 
 class RolloutBuffer:
-    """Stores one on-policy rollout and turns it into GAE advantages and returns."""
+    """Stores one on-policy rollout and computes slide-based returns and advantages."""
 
     def __init__(self, device: str | torch.device = "cpu"):
         self.device = torch.device(device)
@@ -54,23 +54,35 @@ class RolloutBuffer:
         self.dones.append(bool(done))
         self.bootstrap_values.append(float(bootstrap_value))
 
-    def compute(self, last_value: float, gamma: float, gae_lambda: float) -> RolloutBatch:
-        """`last_value` is V(state after the final stored step); unused if that step ended an episode."""
+    def compute(self, last_value: float, gamma: float, use_rewards_to_go: bool = False) -> RolloutBatch:
+        """Compute targets and advantages for A2C (1-step TD) or PPO (rewards-to-go).
+
+        `last_value` is V(state after the final stored step); unused if that step ended an episode.
+        """
         size = len(self)
-        advantages = np.zeros(size, dtype=np.float32)
-        carried = 0.0
-        for step in reversed(range(size)):
-            if self.dones[step]:
-                next_value = self.bootstrap_values[step]
-                carried = 0.0
-            elif step == size - 1:
-                next_value = last_value
-            else:
-                next_value = self.values[step + 1]
-            delta = self.rewards[step] + gamma * next_value - self.values[step]
-            carried = delta + gamma * gae_lambda * carried
-            advantages[step] = carried
-        returns = advantages + np.asarray(self.values, dtype=np.float32)
+        values = np.asarray(self.values, dtype=np.float32)
+        returns = np.zeros(size, dtype=np.float32)
+
+        if use_rewards_to_go:
+            # PPO-Clip Algorithm 1 (slide 61): discounted rewards-to-go R_hat_t.
+            running = last_value
+            for step in reversed(range(size)):
+                if self.dones[step]:
+                    running = self.bootstrap_values[step]
+                running = self.rewards[step] + gamma * running
+                returns[step] = running
+        else:
+            # A2C (slides 50 & 53): 1-step TD target r_t + gamma * V(s_{t+1}).
+            for step in range(size):
+                if self.dones[step]:
+                    next_value = self.bootstrap_values[step]
+                elif step == size - 1:
+                    next_value = last_value
+                else:
+                    next_value = self.values[step + 1]
+                returns[step] = self.rewards[step] + gamma * next_value
+
+        advantages = returns - values
         return RolloutBatch(
             states=torch.as_tensor(np.stack(self.states), dtype=torch.float32, device=self.device),
             actions=torch.as_tensor(self.actions, dtype=torch.int64, device=self.device),

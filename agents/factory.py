@@ -1,12 +1,10 @@
 from agents.a2c import A2CAgent
-from agents.ddqn import DDQNAgent
-from agents.dqn import DQNAgent
 from agents.ppo import PPOAgent
 from agents.sac import SACAgent
 from config.defaults import RLConfig
 
-AGENT_CLASSES = {"dqn": DQNAgent, "ddqn": DDQNAgent, "a2c": A2CAgent, "ppo": PPOAgent, "sac": SACAgent}
-POLICY_GRADIENT_ALGORITHMS = ("a2c", "ppo", "sac")
+AGENT_CLASSES = {"a2c": A2CAgent, "ppo": PPOAgent, "sac": SACAgent}
+ALGORITHMS = tuple(AGENT_CLASSES)
 
 
 def make_agent(config: RLConfig, state_dim: int, action_dim: int):

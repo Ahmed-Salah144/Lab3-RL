@@ -1,1 +1,1 @@
-"""DQN agents and supporting data structures."""
+"""Policy gradient agents (A2C, PPO, SAC) and supporting buffers."""

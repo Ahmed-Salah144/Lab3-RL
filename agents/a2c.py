@@ -4,7 +4,6 @@ from typing import Any
 
 import numpy as np
 import torch
-from torch import nn
 from torch.distributions import Categorical
 
 from agents.q_network import QNetwork
@@ -13,9 +12,10 @@ from config.defaults import RLConfig, resolved_n_steps
 
 
 class A2CAgent:
-    """Advantage Actor-Critic: one gradient step per rollout of `n_steps` transitions."""
+    """Advantage Actor-Critic (slides 50-54): separate actor & critic with 1-step TD advantage."""
 
     on_policy = True
+    use_rewards_to_go = False
 
     def __init__(self, state_dim: int, action_dim: int, config: RLConfig):
         self.state_dim = state_dim
@@ -23,12 +23,11 @@ class A2CAgent:
         self.config = config
         self.device = torch.device(config.device)
         self.n_steps = resolved_n_steps(config)
-        # QNetwork is a plain MLP; here it outputs action logits (actor) and a single state value (critic).
+        # Separate networks: actor outputs action logits, critic outputs V(s).
         self.actor = QNetwork(state_dim, action_dim, config.hidden_sizes).to(self.device)
         self.critic = QNetwork(state_dim, 1, config.hidden_sizes).to(self.device)
-        self.optimizer = torch.optim.Adam(
-            list(self.actor.parameters()) + list(self.critic.parameters()), lr=config.learning_rate
-        )
+        self.actor_optimizer = torch.optim.Adam(self.actor.parameters(), lr=config.learning_rate)
+        self.critic_optimizer = torch.optim.Adam(self.critic.parameters(), lr=config.learning_rate)
 
     def _as_tensor(self, state: np.ndarray) -> torch.Tensor:
         return torch.as_tensor(state, dtype=torch.float32, device=self.device).unsqueeze(0)
@@ -46,34 +45,30 @@ class A2CAgent:
         return float(self.critic(self._as_tensor(state)).item())
 
     @torch.no_grad()
-    def select_action(self, state: np.ndarray, epsilon: float = 0.0) -> int:
-        """Greedy action for testing. `epsilon` is accepted for interface parity with DQN and ignored."""
+    def select_action(self, state: np.ndarray) -> int:
+        """Greedy action for testing."""
         return int(self.actor(self._as_tensor(state)).argmax(dim=1).item())
 
-    def evaluate_actions(self, states: torch.Tensor, actions: torch.Tensor):
-        distribution = Categorical(logits=self.actor(states))
-        return distribution.log_prob(actions), distribution.entropy(), self.critic(states).squeeze(1)
-
-    def _step(self, loss: torch.Tensor) -> None:
-        self.optimizer.zero_grad(set_to_none=True)
-        loss.backward()
-        nn.utils.clip_grad_norm_(
-            list(self.actor.parameters()) + list(self.critic.parameters()), self.config.pg_max_grad_norm
-        )
-        self.optimizer.step()
-
     def update(self, batch: RolloutBatch) -> dict[str, float]:
-        log_probs, entropy, values = self.evaluate_actions(batch.states, batch.actions)
-        policy_loss = -(log_probs * batch.advantages).mean()
-        value_loss = nn.functional.mse_loss(values, batch.returns)
-        entropy_mean = entropy.mean()
-        loss = policy_loss + self.config.value_coef * value_loss - self.config.entropy_coef * entropy_mean
-        self._step(loss)
+        # Slide 53: advantage = r + gamma * V(s') - V(s) (computed in RolloutBuffer)
+        log_probs = Categorical(logits=self.actor(batch.states)).log_prob(batch.actions)
+        values = self.critic(batch.states).squeeze(1)
+
+        actor_loss = -(log_probs * batch.advantages).mean()
+        critic_loss = 0.5 * (batch.returns - values).pow(2).mean()
+
+        self.actor_optimizer.zero_grad(set_to_none=True)
+        actor_loss.backward()
+        self.actor_optimizer.step()
+
+        self.critic_optimizer.zero_grad(set_to_none=True)
+        critic_loss.backward()
+        self.critic_optimizer.step()
+
         return {
-            "loss": float(loss.item()),
-            "policy_loss": float(policy_loss.item()),
-            "value_loss": float(value_loss.item()),
-            "entropy": float(entropy_mean.item()),
+            "loss": float((actor_loss + critic_loss).item()),
+            "policy_loss": float(actor_loss.item()),
+            "value_loss": float(critic_loss.item()),
         }
 
     def save_checkpoint(self, path: str | Path, config: dict[str, Any] | None = None) -> None:
