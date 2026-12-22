@@ -6,8 +6,8 @@ Grid:
 
 Training episodes scale with the learning rate:
   1e-3 -> 1 x --episodes
-  1e-4 -> 3 x --episodes
-  1e-5 -> 5 x --episodes
+  1e-4 -> 2 x --episodes
+  1e-5 -> 4 x --episodes
 
 Example:
   python -m scripts.sweep --env CartPole-v1 --algorithm ppo --episodes 500
@@ -29,7 +29,7 @@ from training.train import train_agent
 
 ENVIRONMENTS = ("CartPole-v1", "Acrobot-v1", "MountainCar-v0")
 SWEEP_METRIC = "eval_stats/reward_mean"
-EPISODE_MULTIPLIERS = {1e-3: 1, 1e-4: 3, 1e-5: 5}
+EPISODE_MULTIPLIERS = {1e-3: 1, 1e-4: 2, 1e-5: 4}
 
 
 def _last_training_row(checkpoint_path: Path) -> dict[str, float]:
@@ -172,7 +172,7 @@ def add_sweep_options(parser: argparse.ArgumentParser) -> None:
         "--episodes",
         type=int,
         required=True,
-        help="Base training episodes (x1, x3, x5 for lr 1e-3, 1e-4, 1e-5)",
+        help="Base training episodes (x1, x2, x4 for lr 1e-3, 1e-4, 1e-5)",
     )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--no-wandb", action="store_true", help="Run the grid locally without W&B")

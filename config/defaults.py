@@ -15,7 +15,7 @@ class RLConfig:
     seed: int = 42
     eval_episodes: int = 100
     moving_average_window: int = 100
-    wandb_project: str = "rl-lab4-tests"
+    wandb_project: str = "rl-lab4-selected"
     wandb_entity: str | None = None
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
     # Policy-gradient settings (A2C / PPO / SAC). Only slide-specified parameters and essential defaults.
