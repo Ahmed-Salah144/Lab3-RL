@@ -4,6 +4,11 @@ Grid:
   gamma         in [0.5, 0.7, 0.9]
   learning_rate in [1e-3, 1e-4, 1e-5]
 
+Training episodes scale with the learning rate:
+  1e-3 -> 1 x --episodes
+  1e-4 -> 3 x --episodes
+  1e-5 -> 5 x --episodes
+
 Example:
   python -m scripts.sweep --env CartPole-v1 --algorithm ppo --episodes 500
 """
@@ -24,6 +29,7 @@ from training.train import train_agent
 
 ENVIRONMENTS = ("CartPole-v1", "Acrobot-v1", "MountainCar-v0")
 SWEEP_METRIC = "eval_stats/reward_mean"
+EPISODE_MULTIPLIERS = {1e-3: 1, 1e-4: 3, 1e-5: 5}
 
 
 def _last_training_row(checkpoint_path: Path) -> dict[str, float]:
@@ -37,7 +43,9 @@ def _last_training_row(checkpoint_path: Path) -> dict[str, float]:
 
 def run_grid_point(base: RLConfig, gamma: float, learning_rate: float, group: str, wandb_run=None) -> dict:
     """Train one configuration, evaluate for 100 greedy episodes (tracking duration), and record a video."""
-    config = replace(base, gamma=float(gamma), learning_rate=float(learning_rate))
+    learning_rate = float(learning_rate)
+    episodes = base.train_episodes * EPISODE_MULTIPLIERS[learning_rate]
+    config = replace(base, gamma=float(gamma), learning_rate=learning_rate, train_episodes=episodes)
     run_name = experiment_name(config)
     if wandb_run is not None:
         wandb_run.name = run_name
@@ -45,7 +53,10 @@ def run_grid_point(base: RLConfig, gamma: float, learning_rate: float, group: st
             {key: value for key, value in vars(config).items() if key not in {"gamma", "learning_rate"}},
             allow_val_change=True,
         )
-    print(f"\n=== {config.env} {config.algorithm}: gamma={config.gamma:g}, learning_rate={config.learning_rate:g} ===")
+    print(
+        f"\n=== {config.env} {config.algorithm}: gamma={config.gamma:g}, "
+        f"learning_rate={config.learning_rate:g}, episodes={config.train_episodes} ==="
+    )
     checkpoint_path = train_agent(config, run_name, use_wandb=False, wandb_group=group, wandb_run=wandb_run)
     last_row = _last_training_row(checkpoint_path)
     eval_csv, summary_path = evaluate_checkpoint(
@@ -84,9 +95,12 @@ def run_sweep(
     learning_rates = base.pg_sweep_values["learning_rate"]
     grid = list(product(gammas, learning_rates))
     group = f"a4-sweep-{env}-{algorithm}"
-    print(f"Sweep {group}: {len(grid)} runs, {episodes} training episodes each")
+    print(f"Sweep {group}: {len(grid)} runs, {episodes} base training episodes")
     for gamma, learning_rate in grid:
-        print(f"  gamma={gamma:g}  learning_rate={learning_rate:g}")
+        print(
+            f"  gamma={gamma:g}  learning_rate={learning_rate:g}  "
+            f"episodes={episodes * EPISODE_MULTIPLIERS[learning_rate]}"
+        )
     if dry_run:
         return None
 
@@ -154,7 +168,12 @@ def run_sweep(
 def add_sweep_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--env", required=True, choices=ENVIRONMENTS)
     parser.add_argument("--algorithm", required=True, choices=ALGORITHMS)
-    parser.add_argument("--episodes", type=int, required=True, help="Training episodes per run")
+    parser.add_argument(
+        "--episodes",
+        type=int,
+        required=True,
+        help="Base training episodes (x1, x3, x5 for lr 1e-3, 1e-4, 1e-5)",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--no-wandb", action="store_true", help="Run the grid locally without W&B")
     parser.add_argument("--dry-run", action="store_true", help="Print the 9-run grid and exit")
